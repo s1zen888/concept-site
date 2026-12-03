@@ -1,128 +1,116 @@
 /* ==================================================================
-   Карточка товара + смена цвета при наведении.
-   Свотчей ровно столько, сколько цветов у товара (1–5).
-   Наведение (или фокус, или тап) на свотч:
-     — плавно меняет фото, акцентный цвет свечения, цену и бейджи;
-     — запоминает выбор (store.select), поэтому страница товара
-       откроется в этом же цвете, а ссылка получает ?c=<цвет>.
+   Карточка товара.
+   — свотчей ровно столько, сколько цветов у товара (1–5);
+   — наведение (тап, фокус, стрелки) на свотч сразу меняет фото,
+     цену, ежемесячный платёж и бейджи; выбор запоминается и
+     переносится на страницу товара (ссылка получает ?c=&m=);
+   — цвет без вариантов в наличии отмечен перечёркнутым свотчем.
    ================================================================== */
-import { byId, colorOf, priceOf, photoPath, configOf } from "../data/products.js";
+import { byId, heroPhoto, bestCell, fromPrice } from "../data/catalog.js";
 import { store } from "../core/store.js";
 import { href } from "../core/router.js";
 import { esc, sum, monthly24, plural, $, $$ } from "../core/util.js";
-import { mediaHTML, swapImage, preload } from "./media.js";
+import { photo, swapPhoto, preload } from "./media.js";
 import { icon } from "./icons.js";
-import { addToBag } from "./cart.js";
+import { addProduct } from "./cart.js";
 
-export const productHref = (p, color) => href(`/p/${p.id}`, { c: color });
+export const productHref = (p, ci, ki) => href(`/p/${p.id}`, { c: p.colors[ci].key, m: p.configs.length > 1 ? p.configs[ki].key : null });
 
-export function badgesHTML(p, color, config) {
-  const { price, old } = priceOf(p, color, config);
-  const out = [];
-  if (p.note) out.push(`<span class="badge badge--note">${esc(p.note)}</span>`);
-  if (old && price) out.push(`<span class="badge badge--sale">−${Math.round(((old - price) / old) * 100)}%</span>`);
-  return out.join("");
+/** Лучшая ячейка внутри цвета и минимальная цена этого цвета среди доступных вариантов. */
+export function colorOffer(p, ci) {
+  let best = null;
+  p.configs.forEach((_, ki) => { const x = p.cell(ci, ki); if (x && x.avail && (!best || x.price < best.price)) best = { ...x, ki }; });
+  return best || { ...bestCell(p, ci), avail: 0 };
 }
 
-export function priceHTML(p, color, config, { from = false } = {}) {
-  const { price, old } = priceOf(p, color, config);
-  if (price == null) return `<span class="price__now">Цена по запросу</span>`;
-  return `<span class="price__now">${from ? "от " : ""}${sum(price)}</span>${old ? `<s class="price__old">${sum(old)}</s>` : ""}`;
+export function badgesHTML(p, cell) {
+  const b = [];
+  if (p.badge) b.push(`<span class="badge badge--new">${esc(p.badge)}</span>`);
+  if (cell?.old) b.push(`<span class="badge badge--sale">−${Math.round(((cell.old - cell.price) / cell.old) * 100)}%</span>`);
+  if (cell?.avail === 2) b.push(`<span class="badge badge--pre">Предзаказ</span>`);
+  return b.join("");
 }
 
-export const monthlyHTML = (p, color, config) => {
-  const { price } = priceOf(p, color, config);
-  return price == null ? "Уточните цену у консультанта" : `или ${sum(monthly24(price))}/мес на 24 мес.`;
-};
-
-export function swatchesHTML(p, active, { size = "s", named = false } = {}) {
+export function swatchesHTML(p, active, { lg = false, offFor = null } = {}) {
   const n = p.colors.length;
-  return `<div class="swatches swatches--${size}" role="radiogroup" aria-label="Цвет: ${n} ${plural(n, "вариант", "варианта", "вариантов")}">
-    ${p.colors.map((c) => `<button type="button" class="swatch" role="radio" data-color="${esc(c.key)}"
-        aria-checked="${c.key === active}" tabindex="${c.key === active ? 0 : -1}" aria-label="${esc(c.name)}"
-        style="--sw:${c.hex}"><span class="swatch__dot"></span>${named ? `<span class="swatch__name">${esc(c.name)}</span>` : ""}</button>`).join("")}
-  </div>`;
+  return `<div class="sw${lg ? " sw--lg" : ""}" role="radiogroup" aria-label="Цвет: ${n} ${plural(n, "вариант", "варианта", "вариантов")}">
+    ${p.colors.map((c, i) => {
+      const off = offFor ? offFor(i) : !p.configs.some((_, k) => p.cell(i, k)?.avail);
+      return `<button type="button" class="sw__b" role="radio" data-ci="${i}" aria-checked="${i === active}" tabindex="${i === active ? 0 : -1}"
+        aria-label="${esc(c.name)}${off ? ", нет в наличии" : ""}" title="${esc(c.name)}" style="--c:${c.hex}" ${off ? "data-off" : ""}><i></i></button>`;
+    }).join("")}</div>`;
 }
+
+const priceHTML = (cell, from) => `<b>${from ? "от " : ""}${sum(cell.price)}</b>${cell.old ? `<s>${sum(cell.old)}</s>` : ""}`;
 
 export function cardHTML(p, { eager = false } = {}) {
-  const sel = store.selection(p.id), c = colorOf(p, sel.color), cfg = p.configs[0];
-  const multi = p.configs.length > 1;
-  return `<article class="pcard" data-card="${p.id}" data-color="${c.key}" data-tilt style="--accent:${c.hex}">
-    <a class="pcard__stage" href="${productHref(p, c.key)}" tabindex="-1" aria-hidden="true">
-      <span class="pcard__aura"></span>
-      ${mediaHTML({ id: p.id, path: photoPath(p, c, cfg), alt: `${p.title}, ${c.name}`, w: 480, eager, opaque: p.opaque, label: p.title })}
-    </a>
-    <div class="pcard__badges" data-badges>${badgesHTML(p, c, cfg)}</div>
-    <div class="pcard__body">
-      <h3 class="pcard__title"><a class="pcard__link" href="${productHref(p, c.key)}">${esc(p.title)}</a></h3>
-      <p class="pcard__meta"><span data-cname>${esc(c.name)}</span>${multi ? ` · ${esc(`${p.configs[0].label} – ${p.configs.at(-1).label}`)}` : ""}</p>
-      ${swatchesHTML(p, c.key)}
-      <p class="price" data-price>${priceHTML(p, c, cfg, { from: multi })}</p>
-      <p class="pcard__mo" data-mo>${monthlyHTML(p, c, cfg)}</p>
+  const { ci } = store.selection(p.id), offer = colorOffer(p, ci), multi = p.configs.length > 1;
+  return `<article class="card" data-card="${p.id}" data-ci="${ci}">
+    <div class="card__badges badges" data-badges>${badgesHTML(p, offer)}</div>
+    <div class="card__stage stage" aria-hidden="true"><div class="stage__img" data-box>${photo(heroPhoto(p, ci), { alt: "", sizes: "(max-width: 560px) 46vw, (max-width: 1100px) 30vw, 280px", eager, media: p.id })}</div></div>
+    <div class="card__body">
+      <h3 class="card__title"><a href="${productHref(p, ci, offer.ki)}" data-link>${esc(p.title)}</a></h3>
+      <p class="card__line">${esc(p.line)}</p>
+      ${swatchesHTML(p, ci)}
+      <p class="card__meta" data-cname>${esc(p.colors[ci].name)}</p>
+      <div class="card__foot">
+        <div><p class="price" data-price>${priceHTML(offer, multi)}</p><p class="card__mo" data-mo>${offer.avail ? `${sum(monthly24(offer.price))}/мес` : "Нет в наличии"}</p></div>
+        <button class="card__add" type="button" data-add aria-label="Добавить в корзину: ${esc(p.title)}, ${esc(p.colors[ci].name)}" ${offer.avail ? "" : "disabled"}>${icon.plus}</button>
+      </div>
     </div>
-    <button class="pcard__add" type="button" data-add aria-label="Добавить в корзину: ${esc(p.title)}, ${esc(c.name)}"
-      ${priceOf(p, c, cfg).price == null ? "disabled" : ""}>${icon.plus}</button>
   </article>`;
 }
 
-/** Применить цвет к карточке. */
-export function applyColor(card, key) {
-  const p = byId(card.dataset.card), c = colorOf(p, key), cfg = p.configs[0];
-  if (card.dataset.color === c.key) return;
-  card.dataset.color = c.key;
-  card.style.setProperty("--accent", c.hex);
-  swapImage($(".media", card), photoPath(p, c, cfg), `${p.title}, ${c.name}`, 480);
+/** Переключить цвет карточки (без перерисовки). */
+export function applyColor(card, ci) {
+  const p = byId(card.dataset.card);
+  if (Number(card.dataset.ci) === ci) return;
+  card.dataset.ci = ci;
+  const offer = colorOffer(p, ci), c = p.colors[ci], multi = p.configs.length > 1;
+  swapPhoto($("[data-box]", card), heroPhoto(p, ci), "");
+  $("[data-price]", card).innerHTML = priceHTML(offer, multi);
+  $("[data-mo]", card).textContent = offer.avail ? `${sum(monthly24(offer.price))}/мес` : "Нет в наличии";
+  $("[data-badges]", card).innerHTML = badgesHTML(p, offer);
   $("[data-cname]", card).textContent = c.name;
-  $("[data-price]", card).innerHTML = priceHTML(p, c, cfg, { from: p.configs.length > 1 });
-  $("[data-mo]", card).textContent = monthlyHTML(p, c, cfg);
-  $("[data-badges]", card).innerHTML = badgesHTML(p, c, cfg);
-  for (const a of $$("a", card)) a.setAttribute("href", productHref(p, c.key));
+  $("[data-link]", card).href = productHref(p, ci, offer.ki);
   const add = $("[data-add]", card);
-  add.disabled = priceOf(p, c, cfg).price == null;
+  add.disabled = !offer.avail;
   add.setAttribute("aria-label", `Добавить в корзину: ${p.title}, ${c.name}`);
-  for (const s of $$(".swatch", card)) {
-    const on = s.dataset.color === c.key;
-    s.setAttribute("aria-checked", on); s.tabIndex = on ? 0 : -1;
-  }
-  store.select(p.id, { color: c.key });
+  for (const b of $$(".sw__b", card)) { const on = Number(b.dataset.ci) === ci; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; }
+  store.select(p.id, { ci, ki: offer.ki });
 }
 
-/* ---------- делегированные обработчики: подключаются один раз ---------- */
+/* делегированные обработчики — один раз на документ */
 export function initCards() {
-  // наведение мыши на свотч — сразу меняем цвет
   document.addEventListener("pointerover", (e) => {
     const card = e.target.closest?.("[data-card]");
     if (!card) return;
-    if (!card.dataset.preloaded) { // при первом наведении на карточку подгружаем все цвета
-      card.dataset.preloaded = "1";
+    if (!card.dataset.warm) { // при первом наведении подгружаем фото всех цветов
+      card.dataset.warm = "1";
       const p = byId(card.dataset.card);
-      preload(p.colors.map((c) => photoPath(p, c, p.configs[0])), 480);
+      preload(p.colors.map((_, i) => heroPhoto(p, i)));
     }
-    const sw = e.target.closest(".swatch");
-    if (sw && e.pointerType === "mouse") applyColor(card, sw.dataset.color);
+    const sw = e.target.closest(".sw__b");
+    if (sw && e.pointerType === "mouse") applyColor(card, Number(sw.dataset.ci));
   });
-
   document.addEventListener("click", (e) => {
-    const sw = e.target.closest(".pcard .swatch");
-    if (sw) { applyColor(sw.closest("[data-card]"), sw.dataset.color); return; }
-    const add = e.target.closest(".pcard [data-add]");
+    const sw = e.target.closest("[data-card] .sw__b");
+    if (sw) { applyColor(sw.closest("[data-card]"), Number(sw.dataset.ci)); return; }
+    const add = e.target.closest("[data-card] [data-add]");
     if (add) {
-      const card = add.closest("[data-card]"), p = byId(card.dataset.card);
-      const color = colorOf(p, card.dataset.color || store.selection(p.id).color).key;
-      addToBag(p.id, color, configOf(p).key, $("[data-media]", card));
+      const card = add.closest("[data-card]"), p = byId(card.dataset.card), ci = Number(card.dataset.ci);
+      addProduct(p.id, ci, colorOffer(p, ci).ki, $("img[data-media]", card) || $("img", card));
     }
   });
-
   document.addEventListener("focusin", (e) => {
-    const sw = e.target.closest?.(".pcard .swatch");
-    if (sw && e.target.matches(":focus-visible")) applyColor(sw.closest("[data-card]"), sw.dataset.color);
+    const sw = e.target.closest?.("[data-card] .sw__b");
+    if (sw && sw.matches(":focus-visible")) applyColor(sw.closest("[data-card]"), Number(sw.dataset.ci));
   });
-
-  // стрелки внутри группы свотчей (поведение radiogroup)
+  // стрелки в любой группе свотчей (поведение radiogroup)
   document.addEventListener("keydown", (e) => {
-    const sw = e.target.closest?.(".swatch");
+    const sw = e.target.closest?.(".sw__b");
     if (!sw || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
-    const all = $$(".swatch", sw.parentElement), i = all.indexOf(sw);
+    const all = $$(".sw__b", sw.parentElement), i = all.indexOf(sw);
     const next = all[(i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + all.length) % all.length];
     e.preventDefault(); next.focus(); next.click();
   });

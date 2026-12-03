@@ -1,60 +1,56 @@
 /* ==================================================================
-   Движение. Только transform / opacity / filter — их считает GPU.
-   1) Переходы между страницами (View Transitions):
-      фото товара («shared») перелетает, страница уходит и приходит.
-   2) Перестройка сетки каталога при смене фильтра.
-   3) Единственная «вступительная» анимация — hero при первой загрузке.
+   Движение: только transform / opacity — их считает видеокарта.
+   1) Переход «каталог ⇄ товар» (View Transitions): фото товара
+      перелетает, страница уходит и приходит.
+   2) Перестройка витрины при смене фильтра.
+   3) Пролёты мягко проявляются один раз при прокрутке.
+   4) Вступление hero — один раз при первой загрузке.
    ================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease-morph); }
-  ::view-transition-group(shared) { animation-duration: .72s; z-index: 50; }
-  ::view-transition-old(shared), ::view-transition-new(shared) { animation-duration: .72s; animation-timing-function: var(--ease-morph); }
-
-  ::view-transition-old(root) { animation: vt-out .38s var(--ease-io) both; }
-  ::view-transition-new(root) { animation: vt-in .62s var(--ease-out) .12s both; }
+  ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .75, .15, 1); }
+  ::view-transition-group(shared) { animation-duration: .7s; z-index: 50; }
+  ::view-transition-old(shared), ::view-transition-new(shared) { animation-duration: .7s; mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation: vt-out .36s var(--ease-io) both; }
+  ::view-transition-new(root) { animation: vt-in .6s var(--ease-out) .1s both; }
   html[data-vt="back"]::view-transition-old(root) { animation-name: vt-out-back; }
   html[data-vt="back"]::view-transition-new(root) { animation-name: vt-in-back; }
-
-  /* шапка стоит на месте, фон перетекает цветом */
   ::view-transition-group(hdr), ::view-transition-old(hdr), ::view-transition-new(hdr) { animation: none; }
-  ::view-transition-old(aura) { animation: vt-fade .9s ease both reverse; }
-  ::view-transition-new(aura) { animation: vt-fade .9s ease both; }
-
-  /* сетка каталога: карточки переезжают, новые появляются, лишние гаснут */
   html[data-vt="grid"]::view-transition-old(root), html[data-vt="grid"]::view-transition-new(root) { animation: none; }
-  html[data-vt="grid"]::view-transition-group(*) { animation-duration: .48s; }
-  html[data-vt="grid"]::view-transition-new(*):only-child { animation: card-in .48s var(--ease-out) both; }
-  html[data-vt="grid"]::view-transition-old(*):only-child { animation: card-out .22s ease both; }
+  html[data-vt="grid"]::view-transition-group(*) { animation-duration: .45s; }
+  html[data-vt="grid"]::view-transition-new(*):only-child { animation: card-in .45s var(--ease-out) both; }
+  html[data-vt="grid"]::view-transition-old(*):only-child { animation: card-out .2s ease both; }
 
-  /* панель товара раскрывается по шагам после перелёта фото */
-  .pp__panel > * { animation: rise .7s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms + 160ms); }
-  .pp__panel > :nth-child(2) { --i: 1; } .pp__panel > :nth-child(3) { --i: 2; } .pp__panel > :nth-child(4) { --i: 3; }
-  .pp__panel > :nth-child(5) { --i: 4; } .pp__panel > :nth-child(6) { --i: 5; } .pp__panel > :nth-child(7) { --i: 6; }
-  .pp__panel > :nth-child(8) { --i: 7; } .pp__panel > :nth-child(9) { --i: 8; } .pp__panel > :nth-child(10) { --i: 9; }
-  .pp__disc { animation: disc-in .9s var(--ease-out) .1s backwards; }
+  /* пролёты и секции проявляются один раз */
+  [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform 1.1s var(--ease-out); }
+  [data-reveal].is-in { opacity: 1; transform: none; }
 
-  /* вступление hero — только при первой загрузке (класс .intro снимается) */
-  .intro .hero__disc { animation: disc-in 1.2s var(--ease-out) .1s backwards; }
-  .intro .hero__aura { animation: vt-fade 1.4s ease backwards; }
-  .intro .hero__photo .media { animation: photo-in 1.3s var(--ease-out) .2s backwards; }
-  .intro .hero__chip { animation: chip-in .9s var(--ease-out) backwards; }
-  .intro .hero__chip--a { animation-delay: .7s; } .intro .hero__chip--b { animation-delay: .82s; } .intro .hero__chip--c { animation-delay: .94s; }
-  .intro .hero__copy > * { animation: rise .9s var(--ease-out) backwards; }
-  .intro .hero__copy > :nth-child(2) { animation-delay: .08s; } .intro .hero__copy > :nth-child(3) { animation-delay: .16s; }
-  .intro .hero__copy > :nth-child(4) { animation-delay: .24s; } .intro .hero__copy > :nth-child(n+5) { animation-delay: .32s; }
+  /* панель покупки раскрывается по шагам после перелёта фото */
+  .buy > * { animation: rise .7s var(--ease-out) backwards; }
+  .buy > :nth-child(2) { animation-delay: .05s; } .buy > :nth-child(3) { animation-delay: .1s; } .buy > :nth-child(4) { animation-delay: .15s; }
+  .buy > :nth-child(5) { animation-delay: .2s; } .buy > :nth-child(6) { animation-delay: .25s; } .buy > :nth-child(n+7) { animation-delay: .3s; }
+
+  /* вступление hero */
+  .intro .hero__in > * { animation: rise 1s var(--ease-out) backwards; }
+  .intro .hero__in > :nth-child(2) { animation-delay: .06s; } .intro .hero__in > :nth-child(3) { animation-delay: .12s; }
+  .intro .hero__in > :nth-child(4) { animation-delay: .18s; } .intro .hero__in > :nth-child(5) { animation-delay: .24s; } .intro .hero__in > :nth-child(6) { animation-delay: .3s; }
+  .intro .hero__photo { animation: photo-in 1.6s var(--ease-out) .25s backwards; }
+  .intro .hero__light { animation: fade 2s ease .2s backwards; }
+
+  /* hero: предмет чуть приближается при прокрутке (без JS, где поддерживается) */
+  @supports (animation-timeline: scroll()) {
+    .hero__photo { animation: hero-zoom linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    .intro .hero__photo { animation: photo-in 1.6s var(--ease-out) .25s backwards, hero-zoom linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 90vh; }
+  }
 }
-
-@keyframes vt-out { to { opacity: 0; transform: scale(.965); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(26px); } }
-@keyframes vt-out-back { to { opacity: 0; transform: translateY(26px); } }
-@keyframes vt-in-back { from { opacity: 0; transform: scale(1.03); } }
-@keyframes vt-fade { from { opacity: 0; } }
-@keyframes card-in { from { opacity: 0; transform: scale(.92) translateY(14px); } }
-@keyframes card-out { to { opacity: 0; transform: scale(.94); } }
+@keyframes vt-out { to { opacity: 0; transform: scale(.97); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateY(24px); } }
+@keyframes vt-in-back { from { opacity: 0; transform: scale(1.025); } }
+@keyframes card-in { from { opacity: 0; transform: scale(.94) translateY(12px); } }
+@keyframes card-out { to { opacity: 0; transform: scale(.95); } }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
-@keyframes disc-in { from { opacity: 0; scale: .82; } }
-@keyframes photo-in { from { opacity: 0; translate: 0 50px; scale: .9; filter: blur(12px); } }
-@keyframes chip-in { from { opacity: 0; scale: .7; } }
+@keyframes photo-in { from { opacity: 0; translate: 0 60px; scale: .92; } }
+@keyframes hero-zoom { to { scale: 1.1; translate: 0 -4%; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

@@ -6,7 +6,7 @@ const canPop = typeof HTMLElement !== "undefined" && "popover" in HTMLElement.pr
 export function toast(text, { action, onAction } = {}) {
   if (!box) {
     box = document.createElement("div");
-    box.className = "toast glass";
+    box.className = "toast";
     box.setAttribute("role", "status");
     box.setAttribute("aria-live", "polite");
     if (canPop) box.popover = "manual";
