@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="ru" class="intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iSpace — Apple Premium Reseller в Узбекистане</title>
+  <meta name="description" content="Концепт редизайна iSpace.uz: iPhone, Mac, iPad, Apple Watch, AirPods и умный дом с доставкой по Ташкенту.">
+  <meta name="theme-color" content="#eef1f5">
+  <link rel="preconnect" href="https://prod-cdn.prod.asbis.io" crossorigin>
+  <!-- Three.js нужен только для 3D-просмотра и грузится по требованию -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module">
+var Jt=Object.defineProperty;var ea=(e,t,a)=>()=>{if(a)throw a[0];try{return e&&(t=e(e=0)),t}catch(o){throw a=[o],o}};var _e=(e,t)=>{for(var a in t)Jt(e,a,{get:t[a],enumerable:!0})};var Qe={};_e(Qe,{close:()=>Ke,open:()=>ua});async function ca(){r||(r=await import("three"),{OrbitControls:Dt}=await import("three/addons/controls/OrbitControls.js"),{RoundedBoxGeometry:Ft}=await import("three/addons/geometries/RoundedBoxGeometry.js"),{RoomEnvironment:Nt}=await import("three/addons/environments/RoomEnvironment.js"))}function la(){if(O)return;O=new r.WebGLRenderer({antialias:!0,alpha:!0,powerPreference:"high-performance"}),O.setPixelRatio(Math.min(devicePixelRatio||1,2)),O.toneMapping=r.ACESFilmicToneMapping,O.toneMappingExposure=1.05,O.outputColorSpace=r.SRGBColorSpace,O.domElement.setAttribute("role","img"),Te.appendChild(O.domElement),V=new r.Scene;let e=new r.PMREMGenerator(O);V.environment=e.fromScene(new Nt,.04).texture;let t=new r.DirectionalLight(16777215,1.6);t.position.set(3,5,4),V.add(t);let a=new r.DirectionalLight(14674175,1.1);a.position.set(-4,2,-3),V.add(a),Q=new r.PerspectiveCamera(32,1,.1,100),L=new Dt(Q,O.domElement),Object.assign(L,{enableDamping:!0,dampingFactor:.08,enablePan:!1,rotateSpeed:.8,zoomSpeed:.8,autoRotateSpeed:2.2}),L.addEventListener("start",()=>{L.autoRotate=!1});let o=document.createElement("canvas");o.width=o.height=256;let n=o.getContext("2d"),s=n.createRadialGradient(128,128,0,128,128,128);s.addColorStop(0,"rgba(0,0,0,.55)"),s.addColorStop(1,"rgba(0,0,0,0)"),n.fillStyle=s,n.fillRect(0,0,256,256);let i=new r.Mesh(new r.PlaneGeometry(1,1),new r.MeshBasicMaterial({map:new r.CanvasTexture(o),transparent:!0,depthWrite:!1}));i.rotation.x=-Math.PI/2,i.name="shadow",V.add(i),jt=new ResizeObserver(Ut),jt.observe(Te)}function Ut(){let e=Te.clientWidth,t=Te.clientHeight;!e||!t||(O.setSize(e,t,!1),Q.aspect=e/t,Q.updateProjectionMatrix())}function H(e,t,a,o){let n=new r.Shape,s=-e/2,i=-t/2;n.moveTo(s+a,i),n.lineTo(s+e-a,i),n.quadraticCurveTo(s+e,i,s+e,i+a),n.lineTo(s+e,i+t-a),n.quadraticCurveTo(s+e,i+t,s+e-a,i+t),n.lineTo(s+a,i+t),n.quadraticCurveTo(s,i+t,s,i+t-a),n.lineTo(s,i+a),n.quadraticCurveTo(s,i,s+a,i);let c=new r.ShapeGeometry(n,12),l=c.attributes.position,p=c.attributes.uv;for(let d=0;d<l.count;d++)p.setXY(d,(l.getX(d)-s)/e,(l.getY(d)-i)/t);return new r.Mesh(c,o)}function da(e,t,a,o=40){let n=new r.Mesh(new r.CylinderGeometry(e,e,t,o),a);return n.rotation.x=Math.PI/2,n}function xe(e,t,a){let o=document.createElement("canvas");o.width=e,o.height=t,a(o.getContext("2d"),e,t);let n=new r.CanvasTexture(o);return n.colorSpace=r.SRGBColorSpace,n.anisotropy=8,n}function pa(e){e.traverse(t=>{t.geometry&&t.geometry.dispose(),t.material&&[].concat(t.material).forEach(a=>{for(let o in a)a[o]&&a[o].isTexture&&a[o].dispose();a.dispose()})})}function fa(e){let t=new r.Box3().setFromObject(e.obj),a=t.getSize(new r.Vector3),o=t.getCenter(new r.Vector3);e.obj.position.sub(o);let n=V.getObjectByName("shadow");n.scale.set(a.x*1.4,a.z*1.4+.6,1),n.position.y=-a.y/2-.02,Q.position.set(e.dist*.55,e.dist*.22,e.dist*.82),L.target.set(0,0,0),L.minDistance=e.dist*.55,L.maxDistance=e.dist*1.6,L.update(),L.saveState()}function Vt(){de=requestAnimationFrame(Vt),L.update(),O.render(V,Q)}async function ua(e,t,a){We=document.activeElement,ra.textContent=t,Pe.textContent="\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u044E 3D-\u043C\u043E\u0434\u0435\u043B\u044C\u2026",Pe.hidden=!1,C.showModal();try{await ca();let o=document.createElement("canvas");if(!(o.getContext("webgl2")||o.getContext("webgl")))throw new Error("webgl");la(),le&&(V.remove(le.obj),pa(le.obj));let n=a?{color:new r.Color(a).getHex()}:{};le=(Bt[e]||Bt.phone)(n),V.add(le.obj),O.domElement.setAttribute("aria-label",`3D-\u043C\u043E\u0434\u0435\u043B\u044C: ${t}. \u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u0432\u0435\u0440\u043D\u0443\u0442\u044C`),Ut(),fa(le),L.autoRotate=!zt,Pe.hidden=!0,cancelAnimationFrame(de),Vt()}catch(o){console.warn("3D:",o),Pe.textContent="3D-\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u043D\u0435 \u0437\u0430\u043F\u0443\u0441\u0442\u0438\u043B\u0441\u044F: \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 WebGL \u0438\u043B\u0438 \u043D\u0435\u0442 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0430. \u0424\u043E\u0442\u043E \u0442\u043E\u0432\u0430\u0440\u0430 \u2014 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435."}}function Ke(){cancelAnimationFrame(de),de=null,C.open&&C.close()}var C,Te,ra,Pe,zt,r,Dt,Ft,Nt,O,V,Q,L,le,de,jt,We,g,I,ve,Ve,Bt,Ce,Ze=ea(()=>{C=document.createElement("dialog");C.className="v3d glass";C.setAttribute("aria-labelledby","v3d-title");C.innerHTML=`
+  <header class="v3d__bar">
+    <h2 id="v3d-title" class="v3d__title"></h2>
+    <button class="icon-btn" id="v3d-close" type="button" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C 3D-\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="v3d__stage" id="v3d-stage"><p class="v3d__state" id="v3d-state" role="status"></p></div>
+  <footer class="v3d__bar v3d__bar--foot">
+    <p class="v3d__hint">\u041F\u0435\u0440\u0435\u0442\u0430\u0449\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u0432\u0435\u0440\u043D\u0443\u0442\u044C. \u041A\u043E\u043B\u0435\u0441\u043E \u0438\u043B\u0438 \u0449\u0438\u043F\u043E\u043A \u2014 \u043C\u0430\u0441\u0448\u0442\u0430\u0431.</p>
+    <div class="v3d__ctrl">
+      <button class="chip" id="v3d-left" type="button" aria-label="\u041F\u043E\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0432\u043B\u0435\u0432\u043E">\u27F2</button>
+      <button class="chip" id="v3d-reset" type="button">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0432\u0438\u0434</button>
+      <button class="chip" id="v3d-right" type="button" aria-label="\u041F\u043E\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0432\u043F\u0440\u0430\u0432\u043E">\u27F3</button>
+    </div>
+  </footer>`;document.body.appendChild(C);Te=C.querySelector("#v3d-stage"),ra=C.querySelector("#v3d-title"),Pe=C.querySelector("#v3d-state"),zt=matchMedia("(prefers-reduced-motion: reduce)").matches;g={metal:(e,t=.32)=>new r.MeshPhysicalMaterial({color:e,metalness:.85,roughness:t,clearcoat:.4,clearcoatRoughness:.2}),glass:(e,t=.18)=>new r.MeshPhysicalMaterial({color:e,metalness:.2,roughness:t,clearcoat:1,clearcoatRoughness:.05}),plastic:e=>new r.MeshPhysicalMaterial({color:e,metalness:0,roughness:.28,clearcoat:.8,clearcoatRoughness:.15}),black:()=>new r.MeshPhysicalMaterial({color:329223,metalness:.1,roughness:.15,clearcoat:1}),screen:e=>new r.MeshStandardMaterial({map:e,emissive:16777215,emissiveMap:e,emissiveIntensity:.85,roughness:.15,metalness:0})},I=(e,t,a,o,n)=>new r.Mesh(new Ft(e,t,a,6,Math.min(o,e/2,t/2,a/2)),n);ve=(e,t,a,o)=>xe(512,1024,(n,s,i)=>{n.fillStyle="#05070c",n.fillRect(0,0,s,i),[[e,.3,.35,.75],[t,.75,.6,.7],[a,.4,.85,.6]].forEach(([c,l,p,d])=>{let f=n.createRadialGradient(l*s,p*i,0,l*s,p*i,d*s);f.addColorStop(0,c),f.addColorStop(1,"rgba(0,0,0,0)"),n.fillStyle=f,n.fillRect(0,0,s,i)}),o&&(n.fillStyle="rgba(255,255,255,.92)",n.font="600 120px system-ui,sans-serif",n.textAlign="center",n.fillText("10:09",s/2,i*.26))}),Ve=e=>{let t=new r.Group,a=da(e,.03,g.metal(10134445,.2));t.add(a);let o=new r.Mesh(new r.CircleGeometry(e*.78,40),new r.MeshPhysicalMaterial({color:659480,metalness:.3,roughness:.05,clearcoat:1,iridescence:.6}));return o.position.z=-.0155,o.rotation.y=Math.PI,t.add(o),t},Bt={phone(e={}){let t=new r.Group,a=e.color??13228004;t.add(I(.78,1.62,.085,.11,g.metal(a,.38)));let o=H(.73,1.57,.09,g.screen(ve("#3fe0d0","#2962ff","#c9d7e4",!0)));o.position.z=.0428,t.add(o);let n=H(.2,.055,.0275,g.black());n.position.set(0,.7,.0432),t.add(n);let s=H(.74,1.58,.09,g.glass(a,.45));s.position.z=-.0428,s.rotation.y=Math.PI,t.add(s);let i=I(.38,.38,.03,.08,g.glass(new r.Color(a).multiplyScalar(.92),.25));i.position.set(.17,.56,-.055),t.add(i),[[.255,.645],[.255,.475],[.1,.56]].forEach(([l,p])=>{let d=Ve(.072);d.position.set(l,p,-.072),t.add(d)});let c=new r.Mesh(new r.CircleGeometry(.022,24),new r.MeshStandardMaterial({color:16774877,emissive:3353104}));return c.position.set(.09,.69,-.0705),c.rotation.y=Math.PI,t.add(c),[[-.395,.42,.14],[-.395,.2,.14],[.395,.3,.22],[.395,-.2,.12]].forEach(([l,p,d])=>{let f=I(.012,d,.03,.006,g.metal(a,.3));f.position.set(l,p,0),t.add(f)}),{obj:t,dist:3.4}},duo(e={}){let t=new r.Group,a=e.color??15855593,o=ve("#e9dfc9","#3fe0d0","#ffffff",!1),n=(p,d)=>{let f=new r.Group,h=I(.74,1.6,.045,.08,g.metal(a,.35));h.position.x=p*.37,f.add(h);let b=H(.7,1.56,.06,g.screen(o));b.position.set(p*.37,0,.0232);let P=b.geometry.attributes.uv;for(let v=0;v<P.count;v++)P.setX(v,d+P.getX(v)*.5);return f.add(b),f},s=n(-1,0),i=n(1,.5);s.rotation.y=.32,i.rotation.y=-.32,t.add(s,i);let c=new r.Mesh(new r.CylinderGeometry(.028,.028,1.6,24),g.metal(14144458,.25));c.position.z=-.012,t.add(c);let l=Ve(.06);return l.position.set(.55,.6,-.05),l.rotation.y=.32,i.add(l),{obj:t,dist:3.7}},macbook(e={}){let t=new r.Group,a=e.color??2895411,o=I(2.2,.06,1.52,.05,g.metal(a,.42));t.add(o);let n=new r.Mesh(new r.PlaneGeometry(1.9,.78),new r.MeshStandardMaterial({map:xe(1024,420,(f,h,b)=>{f.fillStyle="#111215",f.fillRect(0,0,h,b),f.fillStyle="#1c1d21";for(let P=0;P<6;P++)for(let v=0;v<14;v++){let $e=h/14-10,fe=b/6-10;f.beginPath(),f.roundRect(5+v*h/14,5+P*b/6,$e,fe,8),f.fill()}}),roughness:.7}));n.rotation.x=-Math.PI/2,n.position.set(0,.031,-.22),t.add(n);let s=H(.82,.52,.05,g.glass(3816514,.35));s.rotation.x=-Math.PI/2,s.position.set(0,.031,.42),t.add(s);let i=new r.Group;i.position.set(0,.03,-.76);let c=I(2.2,1.46,.035,.05,g.metal(a,.42));c.position.y=.73,i.add(c);let l=H(2.16,1.42,.04,g.black());l.position.set(0,.73,.018),i.add(l);let p=H(2.04,1.3,.02,g.screen(ve("#2962ff","#3fe0d0","#8a5cff",!1)));p.position.set(0,.72,.0185),i.add(p);let d=H(.22,.06,.02,g.black());return d.position.set(0,1.37,.019),i.add(d),i.rotation.x=-.3,t.add(i),t.position.y=-.35,{obj:t,dist:5.2}},watch(e={}){let t=new r.Group,a=e.color??3814961;t.add(I(.8,.95,.26,.19,g.metal(a,.3)));let o=xe(512,600,(d,f,h)=>{d.fillStyle="#000",d.fillRect(0,0,f,h),d.lineCap="round",[["#3fe0d0",190,1.6],["#e9dfc9",140,1.15],["#9ff6ec",90,.8]].forEach(([b,P,v])=>{d.strokeStyle="rgba(255,255,255,.08)",d.lineWidth=38,d.beginPath(),d.arc(f/2,h/2,P,0,6.283),d.stroke(),d.strokeStyle=b,d.beginPath(),d.arc(f/2,h/2,P,-1.571,-1.571+v*Math.PI),d.stroke()})}),n=H(.7,.85,.15,g.screen(o));n.position.z=.131,t.add(n);let s=new r.Mesh(new r.CylinderGeometry(.06,.06,.08,32),g.metal(7037530,.25));s.rotation.z=Math.PI/2,s.position.set(.43,.16,0),t.add(s);let i=I(.03,.22,.06,.015,g.metal(a,.3));i.position.set(.41,-.14,0),t.add(i);let c=xe(256,512,(d,f,h)=>{d.fillStyle="#4a3a2c",d.fillRect(0,0,f,h);for(let b=0;b<h;b+=3)d.fillStyle=`rgba(${b%6?"255,230,200":"0,0,0"},.07)`,d.fillRect(0,b,f,1)}),l=new r.MeshPhysicalMaterial({map:c,metalness:.7,roughness:.45}),p=d=>{let f=new r.Group,h=.62;for(let b=0;b<7;b++){let P=b*.27,v=I(.6,.17,.05,.02,l);v.position.set(0,d*(.5+h*Math.sin(P)),-h*(1-Math.cos(P))-.03),v.rotation.x=-d*P,f.add(v)}return f};return t.add(p(1),p(-1)),{obj:t,dist:3.6}},airpods(){let e=new r.Group,t=g.plastic(16053751),a=I(.78,.64,.3,.16,t);e.add(a);let o=new r.Mesh(new r.BoxGeometry(.74,.006,.302),new r.MeshStandardMaterial({color:13225686}));o.position.y=.14,e.add(o);let n=new r.Mesh(new r.CircleGeometry(.016,20),new r.MeshStandardMaterial({color:4120714,emissive:3129202,emissiveIntensity:.8}));n.position.set(0,-.04,.151),e.add(n);let s=i=>{let c=new r.Group,l=new r.Mesh(new r.SphereGeometry(.12,40,30),t);l.scale.set(1,.9,.85),c.add(l);let p=new r.Mesh(new r.CapsuleGeometry(.04,.32,8,20),t);p.position.set(0,-.22,.03),c.add(p);let d=new r.Mesh(new r.CircleGeometry(.05,24),new r.MeshStandardMaterial({color:2237480}));return d.position.set(0,.02,.105),c.add(d),c.position.set(i,.05,.45),c.rotation.set(.1,i>0?-.4:.4,i>0?-.15:.15),c};return e.add(s(-.32),s(.32)),{obj:e,dist:3.4}},imac(){let e=new r.Group,t=9425865,a=I(2,1.34,.05,.035,g.metal(t,.4));a.position.y=.55,e.add(a);let o=H(1.96,.26,.02,g.metal(new r.Color(t).multiplyScalar(1.08),.35));o.position.set(0,-0,.026),e.add(o);let n=H(1.96,1.04,.02,new r.MeshStandardMaterial({color:16054008,roughness:.3}));n.position.set(0,.7,.026),e.add(n);let s=H(1.86,.96,.01,g.screen(ve("#3fe0d0","#8fd3c9","#2962ff",!1)));s.position.set(0,.7,.027),e.add(s);let i=I(.5,.85,.035,.02,g.metal(new r.Color(t).multiplyScalar(.95),.4));i.position.set(0,-.12,-.2),i.rotation.x=.28,e.add(i);let c=I(.55,.03,.5,.015,g.metal(t,.4));return c.position.set(0,-.52,-.08),e.add(c),{obj:e,dist:4.8}},ipad(e={}){let t=new r.Group,a=e.color??12035798;t.add(I(.98,1.48,.05,.08,g.metal(a,.4)));let o=H(.88,1.38,.05,g.screen(ve("#8a5cff","#3fe0d0","#b7a6d6",!0)));o.position.z=.0255,t.add(o);let n=H(.96,1.46,.07,g.metal(a,.5));n.position.z=-.0255,n.rotation.y=Math.PI,t.add(n);let s=Ve(.055);return s.position.set(.36,.62,-.04),t.add(s),{obj:t,dist:3.6}},headphones(e={}){let t=new r.Group,a=e.color??15261905,o=g.metal(a,.38),n=new r.MeshPhysicalMaterial({color:new r.Color(a).multiplyScalar(.9),roughness:.9,sheen:1,sheenColor:new r.Color(a)}),s=new r.Mesh(new r.TorusGeometry(.62,.05,20,80,Math.PI),new r.MeshPhysicalMaterial({color:14277340,roughness:.6,sheen:.8}));s.position.y=.05,t.add(s);let i=new r.Mesh(new r.TorusGeometry(.6,.035,16,80,Math.PI),o);i.position.set(0,.05,.02),t.add(i),[-1,1].forEach(l=>{let p=I(.24,.62,.5,.1,o);p.position.set(l*.64,-.35,0),t.add(p);let d=I(.1,.54,.44,.08,n);d.position.set(l*.49,-.35,0),t.add(d);let f=new r.Mesh(new r.CylinderGeometry(.018,.018,.3,16),g.metal(12106946,.2));f.position.set(l*.62,-.02,0),t.add(f)});let c=new r.Mesh(new r.CylinderGeometry(.05,.05,.05,32),g.metal(a,.3));return c.rotation.z=Math.PI/2,c.position.set(.78,-.2,.12),t.add(c),{obj:t,dist:3.8}},speaker(e={}){let t=new r.Group,a=e.color??3882304,o=xe(512,512,(l,p,d)=>{l.fillStyle="#"+new r.Color(a).getHexString(),l.fillRect(0,0,p,d);for(let f=0;f<d;f+=4)for(let h=f/4%2?2:0;h<p;h+=4)l.fillStyle="rgba(0,0,0,.18)",l.fillRect(h,f,2,2)});o.wrapS=o.wrapT=r.RepeatWrapping,o.repeat.set(3,2);let n=new r.Mesh(new r.CylinderGeometry(.62,.62,1.1,64),new r.MeshPhysicalMaterial({map:o,roughness:.95,sheen:.6}));t.add(n);let s=new r.Mesh(new r.CylinderGeometry(.6,.6,.04,64),g.plastic(new r.Color(a).multiplyScalar(.7)));s.position.y=.57,t.add(s);let i=new r.Mesh(new r.TorusGeometry(.32,.018,12,80),new r.MeshStandardMaterial({color:10483436,emissive:4186320,emissiveIntensity:1.2}));i.rotation.x=Math.PI/2,i.position.y=.595,t.add(i);let c=new r.Mesh(new r.CylinderGeometry(.58,.58,.05,64),g.black());return c.position.y=-.575,t.add(c),{obj:t,dist:3.9}}};C.addEventListener("close",()=>{cancelAnimationFrame(de),de=null,We&&We.focus()});C.addEventListener("click",e=>{e.target===C&&Ke()});C.querySelector("#v3d-close").addEventListener("click",Ke);Ce=e=>{if(!L)return;L.autoRotate=!1;let t=Q.position.clone().sub(L.target);t.applyAxisAngle(new r.Vector3(0,1,0),e),Q.position.copy(L.target).add(t),L.update()};C.querySelector("#v3d-left").addEventListener("click",()=>Ce(-Math.PI/6));C.querySelector("#v3d-right").addEventListener("click",()=>Ce(Math.PI/6));C.querySelector("#v3d-reset").addEventListener("click",()=>{L&&(L.reset(),L.autoRotate=!zt)});C.addEventListener("keydown",e=>{e.key==="ArrowLeft"&&(Ce(-Math.PI/12),e.preventDefault()),e.key==="ArrowRight"&&(Ce(Math.PI/12),e.preventDefault())})});var me=()=>{},K=0;function X(e=location.hash){let t=e.replace(/^#/,"")||"/",[a,o=""]=t.split("?"),n=a.split("/").filter(Boolean);return{path:"/"+n.join("/"),parts:n,query:Object.fromEntries(new URLSearchParams(o))}}var _=(e,t={})=>{let o=new URLSearchParams(Object.entries(t).filter(([,n])=>n!=null&&n!=="")).toString();return`#${e}${o?"?"+o:""}`},ta=()=>history.replaceState({...history.state||{},i:K,scroll:scrollY},"");function lt(e,{replace:t=!1,source:a=null}={}){if(e!==location.hash){if(t){history.replaceState({...history.state||{},i:K},"",e),me({route:X(),direction:"none",source:a,scroll:null,replace:!0});return}ta(),K+=1,history.pushState({i:K,scroll:0},"",e),me({route:X(),direction:"forward",source:a,scroll:0})}}function J(e){let{path:t,query:a}=X();history.replaceState(history.state,"",_(t,{...a,...e}))}function dt(e="#/catalog"){K>0?history.back():lt(e)}function pt(e){me=e,"scrollRestoration"in history&&(history.scrollRestoration="manual"),history.replaceState({i:0,scroll:0,...history.state||{}},""),K=history.state.i??0,addEventListener("popstate",t=>{let a=t.state||{i:0,scroll:0},o=(a.i??0)<K?"back":"forward";K=a.i??0,me({route:X(),direction:o,source:null,scroll:a.scroll??0})}),document.addEventListener("click",t=>{let a=t.target.closest("a[href^='#/']");if(!a||t.defaultPrevented||t.button!==0||t.metaKey||t.ctrlKey||t.shiftKey||t.altKey)return;t.preventDefault();let o=a.closest("[data-card]")?.querySelector("[data-media]")||a.querySelector("[data-media]")||null;lt(a.getAttribute("href"),{source:o})}),me({route:X(),direction:"none",source:null,scroll:history.state.scroll??0,initial:!0})}var u=(e,t=document)=>t.querySelector(e),E=(e,t=document)=>[...t.querySelectorAll(e)],m=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),aa=new Intl.NumberFormat("ru-RU"),x=e=>`${aa.format(e)} \u0441\u0443\u043C`,D=e=>Math.round(e*1.75/24/1e3)*1e3,U=(e,t,a,o)=>{let n=e%10,s=e%100;return n===1&&s!==11?t:n>=2&&n<=4&&(s<12||s>14)?a:o},ft=e=>matchMedia(e),j={get reduced(){return ft("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("lite")},get finePointer(){return ft("(hover: hover) and (pointer: fine)").matches}};function ut(){let e=new URLSearchParams(location.search);if(e.has("lite"))return e.get("lite")!=="0";let t=navigator,a=t.hardwareConcurrency||8,o=t.deviceMemory||8;return!!t.connection?.saveData||a<=2||o<=2}var mt=()=>new Promise(e=>requestAnimationFrame(()=>requestAnimationFrame(e)));var ht=document.documentElement,bt="cubic-bezier(.2,.75,.15,1)",he=null;function gt(e){let t=e.getBoundingClientRect(),a=e.naturalWidth,o=e.naturalHeight;if(!a||!o)return t;let n=a/o,s=t.width,i=t.height;return s/i>n?s=i*n:i=s/n,{left:t.left+(t.width-s)/2,top:t.top+(t.height-i)/2,width:s,height:i}}async function yt({update:e,direction:t="forward",from:a=null,to:o=()=>null}){if(he&&he.skipTransition?.(),t==="none"||j.reduced){await e();return}if(document.startViewTransition){ht.dataset.vt=t,a&&(a.style.viewTransitionName="shared");let d=null,f=document.startViewTransition(async()=>{a&&(a.style.viewTransitionName=""),await e(),d=a?o():null,d&&(d.style.viewTransitionName="shared")});he=f;try{await f.finished}catch{}d&&(d.style.viewTransitionName=""),he===f&&(he=null,delete ht.dataset.vt);return}let n=a&&a.isConnected?gt(a):null,s=n?a.cloneNode():null;await e(),document.getElementById("view").animate(t==="back"?[{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}]:[{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:420,easing:bt});let c=n?o():null;if(!n||!c)return;await mt();let l=gt(c);Object.assign(s.style,{position:"fixed",left:`${n.left}px`,top:`${n.top}px`,width:`${n.width}px`,height:`${n.height}px`,margin:0,zIndex:80,pointerEvents:"none",transformOrigin:"0 0",objectFit:"contain",viewTransitionName:"none"}),s.removeAttribute("data-media"),document.body.appendChild(s),c.style.opacity="0";let p=l.width/n.width;await s.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${l.left-n.left}px, ${l.top-n.top}px) scale(${p})`}],{duration:620,easing:bt}).finished.catch(()=>{}),c.style.opacity="",s.remove()}var oa="https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/rt:fill",R=(e,t=640)=>`${oa}/w:${t}/plain/s3://cms/${e}.webp`,B=[{key:"iphone",name:"iPhone"},{key:"mac",name:"Mac"},{key:"ipad",name:"iPad"},{key:"watch",name:"Watch"},{key:"airpods",name:"AirPods"},{key:"home",name:"\u0423\u043C\u043D\u044B\u0439 \u0434\u043E\u043C \u0438 \u0437\u0432\u0443\u043A"},{key:"acc",name:"\u0417\u0430\u0440\u044F\u0434\u043A\u0430"}],kt=e=>[{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#3a3b3f",img:e[0]},{key:"silver",name:"\u0421\u0435\u0440\u0435\u0431\u0440\u0438\u0441\u0442\u044B\u0439",hex:"#e4e5e7",img:e[1]},{key:"glacier",name:"Glacier",hex:"#c3d6e6",img:e[2]},{key:"burgundy",name:"\u0411\u043E\u0440\u0434\u043E\u0432\u044B\u0439",hex:"#6e2a35",img:e[3]}],F=[{id:"iphone-18-pro",cat:"iphone",title:"iPhone 18 Pro",kind3d:"phone",flagship:!0,tagline:"\u041D\u043E\u0432\u044B\u0439 Pro \u0432 \u0447\u0435\u0442\u044B\u0440\u0451\u0445 \u0446\u0432\u0435\u0442\u0430\u0445 \u2014 \u0434\u043E 2 \u0422\u0411 \u043F\u0430\u043C\u044F\u0442\u0438.",colors:kt(["product/a6/78/a678df9e8a242cb74f157da757049d83/261014100021664202","product/13/80/1380844efa310402322615442537a74f/261014100025022763","product/9b/d3/9bd3ee9c2965d69f3e416e678fa543c6/261014100014396398","product/4a/44/4a44709205cea8c2c9da2274e4cd263c/261026170014943143"]),configLabel:"\u041F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"256",label:"256 \u0413\u0411",price:19999e3,old:20999e3},{key:"512",label:"512 \u0413\u0411",price:25049e3},{key:"1tb",label:"1 \u0422\u0411",price:32129e3},{key:"2tb",label:"2 \u0422\u0411",price:42739e3}]},{id:"iphone-18-pro-max",cat:"iphone",title:"iPhone 18 Pro Max",kind3d:"phone",flagship:!0,tagline:"\u0421\u0430\u043C\u044B\u0439 \u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u044D\u043A\u0440\u0430\u043D \u0432 \u043B\u0438\u043D\u0435\u0439\u043A\u0435 Pro.",colors:kt(["product/a5/d8/a5d80bd5e664060a1d1cd024fb3848c8/261014100023295696","product/d2/0f/d20fc622206dbc9d57af0698395756dc/261014100018060654","product/c4/0a/c40a45f9a63bcb07d722f44dff4da051/261014100016185518","product/fc/fd/fcfde3c641f9ea636639f1764ab97283/261014100020013643"]),configLabel:"\u041F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"256",label:"256 \u0413\u0411",price:22799e3},{key:"512",label:"512 \u0413\u0411",price:26819e3},{key:"1tb",label:"1 \u0422\u0411",price:33899e3},{key:"2tb",label:"2 \u0422\u0411",price:44509e3}]},{id:"iphone-duo",cat:"iphone",title:"iPhone Duo",kind3d:"duo",note:"\u041F\u0440\u0435\u0434\u0437\u0430\u043A\u0430\u0437",tagline:"\u0421\u043A\u043B\u0430\u0434\u043D\u043E\u0439 iPhone. \u041E\u0444\u043E\u0440\u043C\u0438\u0442\u0435 \u043F\u0440\u0435\u0434\u0437\u0430\u043A\u0430\u0437 \u0432 iSpace.",colors:[{key:"star-white",name:"Star White",hex:"#efece6",img:"product/8c/ed/8cedd097eb2e136b02d54b6f0fdb0e4b/261008080021391137"}],configs:[{key:"base",label:"\u0411\u0430\u0437\u043E\u0432\u0430\u044F",price:34799e3}]},{id:"iphone-air",cat:"iphone",title:"iPhone Air",kind3d:"phone",tagline:"\u0421\u0430\u043C\u044B\u0439 \u0442\u043E\u043D\u043A\u0438\u0439 iPhone.",colors:[{key:"cloud-white",name:"Cloud White",hex:"#f1f1ef",img:"product/48/9c/489cd239008d0f99e1cbc9f650f68649/250915140015381670"},{key:"light-gold",name:"Light Gold",hex:"#eadcbf",img:"product/8d/61/8d61f611ce202861c46f7b156b3a0493/250915140031978418"},{key:"sky-blue",name:"Sky Blue",hex:"#cfe1ef",img:"product/da/d5/dad5ba5bcce04d50f963570caa794cec/250915140019411801"},{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#2c2c2e",img:"product/a7/72/a772f3712399605f5cf4bd453207f5b3/250915140037040439"}],configLabel:"\u041F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"256",label:"256 \u0413\u0411",price:16499e3},{key:"512",label:"512 \u0413\u0411",price:19739e3},{key:"1tb",label:"1 \u0422\u0411",price:26589e3}]},{id:"iphone-17",cat:"iphone",title:"iPhone 17",kind3d:"phone",tagline:"\u041F\u044F\u0442\u044C \u0446\u0432\u0435\u0442\u043E\u0432 \u043D\u0430 \u0432\u044B\u0431\u043E\u0440.",colors:[{key:"lavender",name:"Lavender",hex:"#d8cdea",img:"product/4a/e5/4ae568bd1d72a18862aea4e490828233/250915140032801867"},{key:"mist-blue",name:"Mist Blue",hex:"#b7cadf",img:"product/1e/cb/1ecb02632ae66c1fde378919715ba52c/250915140024563527"},{key:"sage",name:"Sage",hex:"#c1ceb1",img:"product/10/9f/109f16653f2e18eac1062a4c749aaaf2/250915140039737613"},{key:"white",name:"\u0411\u0435\u043B\u044B\u0439",hex:"#f5f5f2",img:"product/90/f7/90f7885626d17a76ad59c0bab782705a/250915140037852219"},{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#2f3033",img:"product/2f/c0/2fc0659d10952ce971af72dad42fcf19/250915140041255872"}],configLabel:"\u041F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"256",label:"256 \u0413\u0411",price:15899e3},{key:"512",label:"512 \u0413\u0411",price:19109e3}]},{id:"macbook-pro-14-m6",cat:"mac",title:"MacBook Pro 14\u2033 M6",kind3d:"macbook",flagship:!0,tagline:"M6: 12-\u044F\u0434\u0435\u0440\u043D\u044B\u0439 CPU \u0438 12-\u044F\u0434\u0435\u0440\u043D\u044B\u0439 GPU, SSD 1 \u0422\u0411.",colors:[{key:"space-black",name:"\u0427\u0451\u0440\u043D\u044B\u0439 \u043A\u043E\u0441\u043C\u043E\u0441",hex:"#2b2c30",img:"product/14/c7/14c7a4cff1142d61240c19ff654d9e22/261029150022562211"}],configLabel:"\u041E\u043F\u0435\u0440\u0430\u0442\u0438\u0432\u043D\u0430\u044F \u043F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"16",label:"16 \u0413\u0411",price:30599e3},{key:"24",label:"24 \u0413\u0411",price:33699e3},{key:"32",label:"32 \u0413\u0411",price:36699e3}]},{id:"macbook-pro-14-m5-pro",cat:"mac",title:"MacBook Pro 14,2\u2033 M5 Pro",kind3d:"macbook",tagline:"15-\u044F\u0434\u0435\u0440\u043D\u044B\u0439 CPU, 16-\u044F\u0434\u0435\u0440\u043D\u044B\u0439 GPU, 24 \u0413\u0411, SSD 1 \u0422\u0411.",colors:[{key:"silver",name:"\u0421\u0435\u0440\u0435\u0431\u0440\u0438\u0441\u0442\u044B\u0439",hex:"#e3e4e6",img:"product/ce/53/ce537bd8e92dcf49e2e1ae0d6fb7a83b/261116170009854322"},{key:"space-black",name:"\u0427\u0451\u0440\u043D\u044B\u0439 \u043A\u043E\u0441\u043C\u043E\u0441",hex:"#2b2c30",img:"product/a1/d9/a1d96bf0cb414705dbf529d480174db5/261116170012236118"}],configs:[{key:"24-1tb",label:"24 \u0413\u0411 \xB7 1 \u0422\u0411",price:44199e3}]},{id:"macbook-pro-16-m5-max",cat:"mac",title:"MacBook Pro 16,3\u2033 M5 Max",kind3d:"macbook",tagline:"18-\u044F\u0434\u0435\u0440\u043D\u044B\u0439 CPU, 40-\u044F\u0434\u0435\u0440\u043D\u044B\u0439 GPU, 48 \u0413\u0411, SSD 2 \u0422\u0411.",colors:[{key:"space-black",name:"\u0427\u0451\u0440\u043D\u044B\u0439 \u043A\u043E\u0441\u043C\u043E\u0441",hex:"#2b2c30",img:"product/5d/e9/5de993fc1da06daee551ba07c66b2b42/261117080027739495"},{key:"silver",name:"\u0421\u0435\u0440\u0435\u0431\u0440\u0438\u0441\u0442\u044B\u0439",hex:"#e3e4e6",img:"product/3a/7f/3a7f33a6f8cb259b83fdfc2545d50274/261117080025846745"}],configs:[{key:"48-2tb",label:"48 \u0413\u0411 \xB7 2 \u0422\u0411",price:82099e3}]},{id:"macbook-air-13-m5",cat:"mac",title:"MacBook Air 13,6\u2033 M5",kind3d:"macbook",tagline:"\u041B\u0451\u0433\u043A\u0438\u0439 \u043D\u043E\u0443\u0442\u0431\u0443\u043A \u043D\u0430 M5 \u0432 \u0442\u0440\u0451\u0445 \u0446\u0432\u0435\u0442\u0430\u0445.",colors:[{key:"sky-blue",name:"\u041D\u0435\u0431\u0435\u0441\u043D\u043E-\u0433\u043E\u043B\u0443\u0431\u043E\u0439",hex:"#c6d6e3",img:"product/40/39/4039bf1da78dfc7a1711d4734959da4f/260304170012335507"},{key:"silver",name:"\u0421\u0435\u0440\u0435\u0431\u0440\u0438\u0441\u0442\u044B\u0439",hex:"#e3e4e5",img:"product/99/5b/995be9e24751b969450a8b60e2578829/260304170026730879"},{key:"midnight",name:"\u0422\u0451\u043C\u043D\u0430\u044F \u043D\u043E\u0447\u044C",hex:"#2e3642",img:"product/22/db/22db394fdb956aef60ce3127f7e4e194/260304170022455792"}],configLabel:"\u041A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044F",configs:[{key:"16-512",label:"16 \u0413\u0411 \xB7 512 \u0413\u0411",price:19899e3},{key:"16-1tb",label:"16 \u0413\u0411 \xB7 1 \u0422\u0411",price:24499e3},{key:"24-1tb",label:"24 \u0413\u0411 \xB7 1 \u0422\u0411",price:27499e3}]},{id:"ipad-air-13-m4",cat:"ipad",title:"iPad Air 13\u2033 M4",kind3d:"ipad",flagship:!0,tagline:"\u0411\u043E\u043B\u044C\u0448\u043E\u0439 iPad Air \u043D\u0430 M4, Wi-Fi.",colors:[{key:"space-gray",name:"\u0421\u0435\u0440\u044B\u0439 \u043A\u043E\u0441\u043C\u043E\u0441",hex:"#6c6e73",img:"product/86/86/868664f9d715eae4ad81a93428026da3/260303190022769545"},{key:"starlight",name:"\u0421\u0438\u044F\u044E\u0449\u0430\u044F \u0437\u0432\u0435\u0437\u0434\u0430",hex:"#ebe2d3",img:"product/2a/90/2a9067a6d4194abdcb43f27278c8374e/260303190022254243"},{key:"blue",name:"\u0421\u0438\u043D\u0438\u0439",hex:"#a8bed6",img:"product/95/a5/95a5c1558597618243f81678cff00526/260303190015605673"},{key:"purple",name:"\u0424\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u044B\u0439",hex:"#c8bedc",img:"product/a1/94/a194b874a0098da5e31e076f1c2fa2d3/260303190018121936"}],configLabel:"\u041F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"128",label:"128 \u0413\u0411",price:11999e3,old:15199e3},{key:"256",label:"256 \u0413\u0411",price:16699e3},{key:"512",label:"512 \u0413\u0411",price:19799e3}]},{id:"ipad-air-11-m4",cat:"ipad",title:"iPad Air 11\u2033 M4",kind3d:"ipad",tagline:"\u041A\u043E\u043C\u043F\u0430\u043A\u0442\u043D\u044B\u0439 iPad Air \u043D\u0430 M4, Wi-Fi.",colors:[{key:"space-gray",name:"\u0421\u0435\u0440\u044B\u0439 \u043A\u043E\u0441\u043C\u043E\u0441",hex:"#6c6e73",img:"product/1a/cc/1acc4fddfad8f894b0ff6a74b7f80688/260303170017477142"},{key:"starlight",name:"\u0421\u0438\u044F\u044E\u0449\u0430\u044F \u0437\u0432\u0435\u0437\u0434\u0430",hex:"#ebe2d3",img:"product/9e/dd/9eddbf1b0c993366fb667db0093efa98/260303170023235129"},{key:"blue",name:"\u0421\u0438\u043D\u0438\u0439",hex:"#a8bed6",img:"product/40/85/408598a8d61712a18cf6ee4b368d68b1/260303170012863037"}],configLabel:"\u041F\u0430\u043C\u044F\u0442\u044C",configs:[{key:"128",label:"128 \u0413\u0411",price:9199e3,old:11899e3}]},{id:"ipad-mini-a20-pro",cat:"ipad",title:"iPad mini A20 Pro",kind3d:"ipad",opaque:!0,tagline:"\u041C\u0430\u043B\u0435\u043D\u044C\u043A\u0438\u0439 iPad \u043D\u0430 \u0447\u0438\u043F\u0435 A20 Pro. \u0426\u0432\u0435\u0442 \u0443\u0442\u043E\u0447\u043D\u044F\u0439\u0442\u0435 \u043F\u0440\u0438 \u0437\u0430\u043A\u0430\u0437\u0435.",colors:[{key:"family",name:"\u0426\u0432\u0435\u0442 \u0443\u0442\u043E\u0447\u043D\u044F\u0435\u0442\u0441\u044F",hex:"#b9b3c9",img:"category/4a/b0/4ab07ba01acd0b98f751197385067c04/ipad_mini_a20_pro_family_stripe"}],configs:[{key:"base",label:"\u0411\u0430\u0437\u043E\u0432\u0430\u044F",price:11099e3}]},{id:"apple-watch-s12",cat:"watch",title:"Apple Watch Series 12 GPS",kind3d:"watch",tagline:"\u0410\u043B\u044E\u043C\u0438\u043D\u0438\u0435\u0432\u044B\u0439 \u043A\u043E\u0440\u043F\u0443\u0441 42 \u0438\u043B\u0438 46 \u043C\u043C.",colors:[{key:"space-gray",name:"\u0421\u0435\u0440\u044B\u0439 \u043A\u043E\u0441\u043C\u043E\u0441",hex:"#5c5e62",img:{42:"product/6a/9d/6a9dc2a3031690bf47b02e968397346a/260914140011272889",46:"product/7f/b0/7fb0f4ff7949388343029e1f655c478f/260914140016717332"}},{key:"dark-bronze",name:"Dark Bronze",hex:"#6b4f3a",img:{42:"product/7f/1a/7f1a3f80c773528f70f92b6cb6dd4d9d/260914140014098288",46:"product/2f/f7/2ff7143b6c4fc6cb14a7b004fbdadbde/260914140014997959"}},{key:"light-gold",name:"Light Gold",hex:"#e2cea6",img:{42:"product/ba/32/ba32840656979bc7fc1152dd13f8bef4/260914140017615582",46:"product/77/aa/77aafc0d80222a79fb4b37b3a841671a/260914140012323071"}},{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#232325",img:{42:"product/05/c4/05c43beda32b49858c3fe5e76e22bca8/260914140009243824",46:"product/aa/ad/aaadc0ee4db9851cf8c997d1b5c399ac/260914140013133997"}}],configLabel:"\u0420\u0430\u0437\u043C\u0435\u0440 \u043A\u043E\u0440\u043F\u0443\u0441\u0430",configs:[{key:"42",label:"42 \u043C\u043C",price:6779e3},{key:"46",label:"46 \u043C\u043C",price:7609e3}]},{id:"airpods-max-2",cat:"airpods",title:"AirPods Max 2",kind3d:"headphones",flagship:!0,tagline:"\u041F\u044F\u0442\u044C \u0446\u0432\u0435\u0442\u043E\u0432. \u041E\u0440\u0430\u043D\u0436\u0435\u0432\u044B\u0439 \u0438 \u0444\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u044B\u0439 \u2014 \u0441\u043E \u0441\u043A\u0438\u0434\u043A\u043E\u0439.",colors:[{key:"starlight",name:"\u0421\u0438\u044F\u044E\u0449\u0430\u044F \u0437\u0432\u0435\u0437\u0434\u0430",hex:"#e8e0d1",img:"product/20/bf/20bf66d31e987026f4fa15ae27040257/260317150011629696"},{key:"blue",name:"\u0421\u0438\u043D\u0438\u0439",hex:"#9db4cd",img:"product/d7/4c/d74c2626e6c1935be8a07aa7a2b1893c/260317150014868397"},{key:"midnight",name:"\u0422\u0451\u043C\u043D\u0430\u044F \u043D\u043E\u0447\u044C",hex:"#2f3540",img:"product/e0/b1/e0b1dad660673d0a5c4f500d8e28d782/260317150014398046"},{key:"orange",name:"\u041E\u0440\u0430\u043D\u0436\u0435\u0432\u044B\u0439",hex:"#ee9c5f",img:"product/f6/77/f677b51525fae11aab4c11e6bf7ea3a5/260317150016860604",price:8299e3,old:8899e3},{key:"purple",name:"\u0424\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u044B\u0439",hex:"#b4a5d2",img:"product/35/56/3556f145aa2085467a9be4713d0b7e43/260317150017742421",price:8299e3,old:8899e3}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:8599e3}]},{id:"airpods-pro-3",cat:"airpods",title:"AirPods Pro 3",kind3d:"airpods",tagline:"\u0424\u043B\u0430\u0433\u043C\u0430\u043D\u0441\u043A\u0438\u0435 \u0432\u043A\u043B\u0430\u0434\u044B\u0448\u0438 Apple.",colors:[{key:"white",name:"\u0411\u0435\u043B\u044B\u0439",hex:"#f4f4f2",img:"product/77/b2/77b2b078ccedce46f18e0514e7476d28/250910160020664746"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:3899e3}]},{id:"airpods-5",cat:"airpods",title:"AirPods 5",kind3d:"airpods",tagline:"\u0414\u0432\u0430 \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430 \u0444\u0443\u0442\u043B\u044F\u0440\u0430.",colors:[{key:"white",name:"\u0411\u0435\u043B\u044B\u0439",hex:"#f4f4f2",img:{std:"product/45/d8/45d80527b4e9abe50fd29c1d8265e16f/260910160026114051",wl:"product/4e/06/4e060feb5d087c6b1b5b1bbefc52028f/260910160013655533"}}],configLabel:"\u0424\u0443\u0442\u043B\u044F\u0440",configs:[{key:"std",label:"\u041E\u0431\u044B\u0447\u043D\u044B\u0439",price:1999e3},{key:"wl",label:"\u0411\u0435\u0441\u043F\u0440\u043E\u0432\u043E\u0434\u043D\u043E\u0439",price:2329e3}]},{id:"yandex-station-max",cat:"home",title:"\u042F\u043D\u0434\u0435\u043A\u0441 \u0421\u0442\u0430\u043D\u0446\u0438\u044F \u041C\u0430\u043A\u0441",kind3d:"speaker",tagline:"\u0423\u043C\u043D\u0430\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430 \u0441 \u0410\u043B\u0438\u0441\u043E\u0439.",colors:[{key:"beige",name:"\u0411\u0435\u0436\u0435\u0432\u044B\u0439",hex:"#d8c9b1",img:"product/6e/d7/6ed7ee46234bb9914bc3cdc703f0f903/231101110014798619",price:4595e3,old:59e5},{key:"graphite",name:"\u0413\u0440\u0430\u0444\u0438\u0442",hex:"#3b3d40",img:"product/49/f1/49f1af971549a9a19b9c79406b90fd40/231101110011964103",price:null}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:4595e3}]},{id:"yandex-station-duo-max",cat:"home",title:"\u042F\u043D\u0434\u0435\u043A\u0441 \u0421\u0442\u0430\u043D\u0446\u0438\u044F \u0414\u0443\u043E \u041C\u0430\u043A\u0441",kind3d:"speaker",tagline:"\u041A\u043E\u043B\u043E\u043D\u043A\u0430 \u0441 \u044D\u043A\u0440\u0430\u043D\u043E\u043C \u0438 \u0410\u043B\u0438\u0441\u043E\u0439.",colors:[{key:"green",name:"\u0417\u0435\u043B\u0451\u043D\u044B\u0439",hex:"#506c56",img:"product/a1/4a/a14a51b6755dcf9ff7be14deb4980d98/260216145459687671"},{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#232427",img:"product/7c/82/7c821468761126ef546366ca139ec073/241216170017710478"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:755e4}]},{id:"yandex-station-midi",cat:"home",title:"\u042F\u043D\u0434\u0435\u043A\u0441 \u0421\u0442\u0430\u043D\u0446\u0438\u044F \u041C\u0438\u0434\u0438",kind3d:"speaker",tagline:"\u0421\u0440\u0435\u0434\u043D\u044F\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430 \u0441 \u0410\u043B\u0438\u0441\u043E\u0439.",colors:[{key:"emerald",name:"\u0418\u0437\u0443\u043C\u0440\u0443\u0434",hex:"#1f6f5c",img:"product/92/5d/925d6b91668a58debba64bb7d88b8a4c/231123170013248037"},{key:"orange",name:"\u041E\u0440\u0430\u043D\u0436\u0435\u0432\u044B\u0439",hex:"#ee7a36",img:"product/ff/2c/ff2ca3a94cf5e7c71298adf1f5f22e59/241216170012508473"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:2195e3,old:254e4}]},{id:"yandex-station-mini-3",cat:"home",title:"\u042F\u043D\u0434\u0435\u043A\u0441 \u0421\u0442\u0430\u043D\u0446\u0438\u044F \u041C\u0438\u043D\u0438 3",kind3d:"speaker",tagline:"\u041A\u043E\u043C\u043F\u0430\u043A\u0442\u043D\u0430\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430 \u0441 \u0410\u043B\u0438\u0441\u043E\u0439.",colors:[{key:"turquoise",name:"\u0411\u0438\u0440\u044E\u0437\u043E\u0432\u044B\u0439",hex:"#3db4ad",img:"product/78/09/7809112a2ceab804d8d0f1483a7ba90b/250812100011378770"},{key:"gray",name:"\u0421\u0435\u0440\u044B\u0439",hex:"#8a8d91",img:"product/d3/1f/d31f9e895d577bca823469e91ff4e040/250204110010715317"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:1365e3,old:165e4}]},{id:"klipsch-miami",cat:"home",title:"Klipsch Miami Partybox",kind3d:"speaker",tagline:"\u0411\u043E\u043B\u044C\u0448\u0430\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430 \u0434\u043B\u044F \u0432\u0435\u0447\u0435\u0440\u0438\u043D\u043E\u043A.",colors:[{key:"base",name:"\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0439",hex:"#2a2a2c",img:"product/74/c8/74c80be13f270b6b2e2ec6845e3ae2e0/260414112501023562"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:7159e3}]},{id:"klipsch-detroit",cat:"home",title:"Klipsch Detroit",kind3d:"speaker",tagline:"\u041F\u043E\u0440\u0442\u0430\u0442\u0438\u0432\u043D\u0430\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430 Klipsch.",colors:[{key:"base",name:"\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0439",hex:"#2a2a2c",img:"product/38/7f/387ff07b8de44b362d2aa47c8ef572f8/250613160012362773"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:3669e3}]},{id:"klipsch-nashville",cat:"home",title:"Klipsch Nashville",kind3d:"speaker",tagline:"\u041A\u043E\u043C\u043F\u0430\u043A\u0442\u043D\u0430\u044F \u043A\u043E\u043B\u043E\u043D\u043A\u0430 Klipsch.",colors:[{key:"base",name:"\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0439",hex:"#2a2a2c",img:"product/b2/31/b23166856f2a8c48ba4c8af0f667fe27/250613160016127561"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:1579e3}]},{id:"belkin-qi2-25w",cat:"acc",title:"Belkin \u0431\u0435\u0441\u043F\u0440\u043E\u0432\u043E\u0434\u043D\u0430\u044F \u0437\u0430\u0440\u044F\u0434\u043A\u0430 25 \u0412\u0442",kind3d:null,tagline:"\u0426\u0435\u043D\u0430 \u0437\u0430\u0432\u0438\u0441\u0438\u0442 \u043E\u0442 \u0446\u0432\u0435\u0442\u0430.",colors:[{key:"white",name:"\u0411\u0435\u043B\u044B\u0439",hex:"#f3f3f1",img:"product/62/0a/620a354f2e56501917abd5d496d1bbe0/251204110011181263",price:62e4,old:1329900},{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#232325",img:"product/6c/95/6c95f7075b932fc3b67ce944ba1c48c6/251204110010939372",price:62e4},{key:"sand",name:"\u041F\u0435\u0441\u043E\u0447\u043D\u044B\u0439",hex:"#d8c7a7",img:"product/90/68/9068d190c4236d458d9bff5b13e6f702/251204110011358279",price:2029900}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:62e4}]},{id:"satechi-25w",cat:"acc",title:"Satechi \u0431\u0435\u0441\u043F\u0440\u043E\u0432\u043E\u0434\u043D\u0430\u044F \u0437\u0430\u0440\u044F\u0434\u043A\u0430 25 \u0412\u0442",kind3d:null,tagline:"\u0411\u0435\u0441\u043F\u0440\u043E\u0432\u043E\u0434\u043D\u0430\u044F \u0437\u0430\u0440\u044F\u0434\u043A\u0430 25 \u0412\u0442.",colors:[{key:"black",name:"\u0427\u0451\u0440\u043D\u044B\u0439",hex:"#232325",img:"product/06/dd/06dd4f446741d332140a4769a73769b6/260520160011905976"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:14e5}]},{id:"apple-wireless-charger",cat:"acc",title:"Apple \u0431\u0435\u0441\u043F\u0440\u043E\u0432\u043E\u0434\u043D\u0430\u044F \u0437\u0430\u0440\u044F\u0434\u043A\u0430",kind3d:null,tagline:"\u041E\u0440\u0438\u0433\u0438\u043D\u0430\u043B\u044C\u043D\u0430\u044F \u0437\u0430\u0440\u044F\u0434\u043A\u0430 Apple.",colors:[{key:"white",name:"\u0411\u0435\u043B\u044B\u0439",hex:"#f3f3f1",img:"product/aa/76/aa762b7b068de9c031d31667220610a5/250710160011892946"}],configs:[{key:"base",label:"\u0421\u0442\u0430\u043D\u0434\u0430\u0440\u0442",price:399e3}]}],w=e=>F.find(t=>t.id===e),$=(e,t)=>e.colors.find(a=>a.key===t)||e.colors[0],z=(e,t)=>e.configs.find(a=>a.key===t)||e.configs[0];function G(e,t,a){let o=typeof t=="string"?$(e,t):t;if(typeof o.img=="string")return o.img;let n=a?typeof a=="string"?z(e,a):a:e.configs[0];return o.img[n.key]||Object.values(o.img)[0]}function A(e,t,a){let o=typeof t=="string"?$(e,t):t,n=a?typeof a=="string"?z(e,a):a:e.configs[0];return o&&"price"in o?{price:o.price,old:o.old??null}:{price:n.price,old:n.old??null}}function ee(e){let t=[];for(let a of e.colors)for(let o of e.configs){let{price:n}=A(e,a,o);n!=null&&t.push(n)}return Math.min(...t)}var vt=e=>e.colors.some(t=>t.old)||e.configs.some(t=>t.old);var M=null,oe=null,Ge=0,xt=0,wt=0;function He(e){e.classList.remove("is-tilting");for(let t of["--rx","--ry","--px","--py"])e.style.removeProperty(t)}function na(){if(Ge=0,!M)return;let e=Math.min(Math.max((xt-oe.left)/oe.width,0),1),t=Math.min(Math.max((wt-oe.top)/oe.height,0),1),a=M.style;if(a.setProperty("--mx",`${(e*100).toFixed(1)}%`),a.setProperty("--my",`${(t*100).toFixed(1)}%`),M.hasAttribute("data-tilt")){let o=Number(M.dataset.tilt)||7;a.setProperty("--rx",`${((.5-t)*o).toFixed(2)}deg`),a.setProperty("--ry",`${((e-.5)*o).toFixed(2)}deg`),a.setProperty("--px",(e-.5).toFixed(3)),a.setProperty("--py",(t-.5).toFixed(3))}}function sa(e){if(e.pointerType!=="mouse"||!j.finePointer)return;let t=j.reduced?e.target.closest?.("[data-glow]"):e.target.closest?.("[data-tilt], [data-glow]");if(t!==M){if(M&&He(M),M=t,!M)return;oe=M.getBoundingClientRect(),M.classList.add("is-tilting")}xt=e.clientX,wt=e.clientY,Ge||(Ge=requestAnimationFrame(na))}function $t(){document.addEventListener("pointermove",sa,{passive:!0}),document.addEventListener("pointerout",e=>{!e.relatedTarget&&M&&(He(M),M=null)}),addEventListener("scroll",()=>{M&&(oe=M.getBoundingClientRect())},{passive:!0})}function _t(){M&&He(M),M=null}var Me="ispace.v4.bag",St="ispace.v4.sel",je=(e,t,a)=>{try{return JSON.parse(e.getItem(t))??a}catch{return a}},Mt=(e,t,a)=>{try{e.setItem(t,JSON.stringify(a))}catch{}},ne=new Map,Oe=e=>(ne.get(e)||[]).forEach(t=>t()),N=je(localStorage,Me,[]).filter(e=>w(e.id)),be=je(sessionStorage,St,{}),y={on(e,t){return ne.has(e)||ne.set(e,[]),ne.get(e).push(t),()=>ne.set(e,ne.get(e).filter(a=>a!==t))},selection(e){let t=w(e),a=be[e]||{};return{color:$(t,a.color).key,config:z(t,a.config).key}},select(e,t){be={...be,[e]:{...be[e],...t}},Mt(sessionStorage,St,be),Oe("sel")},get lines(){return N.map(e=>{let t=w(e.id),{price:a}=A(t,e.color,e.config);return{...e,p:t,color:$(t,e.color),config:z(t,e.config),price:a,total:a*e.qty}})},get count(){return N.reduce((e,t)=>e+t.qty,0)},get total(){return this.lines.reduce((e,t)=>e+t.total,0)},add(e,t,a,o=1){let n=`${e}|${t}|${a}`,s=N.find(i=>i.key===n);s?s.qty=Math.min(s.qty+o,9):N=[...N,{key:n,id:e,color:t,config:a,qty:o}],this._save()},setQty(e,t){N=t<=0?N.filter(a=>a.key!==e):N.map(a=>a.key===e?{...a,qty:Math.min(t,9)}:a),this._save()},remove(e){this.setQty(e,0)},_save(){Mt(localStorage,Me,N),Oe("bag")}};addEventListener("storage",e=>{e.key===Me&&(N=je(localStorage,Me,[]),Oe("bag"))});var Pt=(e,t)=>`${R(e,t)} 1x, ${R(e,Math.min(t*2,1600))} 2x`;function se({id:e,path:t,alt:a,w:o=520,eager:n=!1,opaque:s=!1,label:i=""}){return`<div class="media${s?" media--opaque":""}" data-label="${m(i)}" data-path="${m(t)}" data-id="${m(e)}">
+    <img data-media="${m(e)}" src="${R(t,o)}" srcset="${Pt(t,o)}" alt="${m(a)}"
+      width="${o}" height="${o}" ${n?'fetchpriority="high"':'loading="lazy"'} decoding="async"></div>`}function ie(e,t,a,o=520){let n=e.querySelector("img");if(!n||e.dataset.path===t)return;e.dataset.path=t;let s=n.cloneNode();s.src=R(t,o),s.srcset=Pt(t,o),s.alt=a,s.removeAttribute("loading"),s.removeAttribute("style"),s.className="is-entering",s.dataset.media=e.dataset.id;let i=c=>{if(e.dataset.path!==t)return;let l=[...e.querySelectorAll("img")];e.classList.toggle("is-broken",!c),e.appendChild(s),requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.remove("is-entering")));for(let p of l)p.removeAttribute("data-media"),p.classList.add("is-leaving"),setTimeout(()=>p.remove(),400)};s.decode().then(()=>i(!0),()=>i(!1))}var Lt=new Set;function re(e,t=520){for(let a of e){let o=R(a,t);if(Lt.has(o))continue;Lt.add(o);let n=new Image;n.decoding="async",n.src=o}}document.addEventListener("error",e=>{let t=e.target;t instanceof HTMLImageElement&&t.dataset.media!==void 0&&t.closest(".media")?.classList.add("is-broken")},!0);document.addEventListener("load",e=>{let t=e.target;t instanceof HTMLImageElement&&t.dataset.media!==void 0&&t.closest(".media")?.classList.remove("is-broken")},!0);var q=(e,t="")=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${t}>${e}</svg>`,k={bag:q('<path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),search:q('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'),close:q('<path d="M6 6l12 12M18 6 6 18"/>'),back:q('<path d="M15 5 8 12l7 7"/>'),arrow:q('<path d="M5 12h14M13 6l6 6-6 6"/>'),plus:q('<path d="M12 5v14M5 12h14"/>'),minus:q('<path d="M5 12h14"/>'),trash:q('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>'),cube:q('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>'),truck:q('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>'),card:q('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>'),shield:q('<path d="M12 3 5 6v5.5c0 4.2 3 7.8 7 9.5 4-1.7 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>'),gift:q('<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9Zm0 0c2-4 6-4 6-1.5S14 9 12 9Z"/>'),pin:q('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),store:q('<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5V20h16V9.5M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.1 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1 2.5 2.6 2.5S20 10.9 20 9.5"/><path d="M10 20v-4.5h4V20"/>'),check:q('<path d="m5 12.5 4.5 4.5L19 7.5"/>')};var T,Tt,Et,Be=typeof HTMLElement<"u"&&"popover"in HTMLElement.prototype;function ze(e,{action:t,onAction:a}={}){T||(T=document.createElement("div"),T.className="toast glass",T.setAttribute("role","status"),T.setAttribute("aria-live","polite"),Be&&(T.popover="manual"),document.body.appendChild(T)),clearTimeout(Et),T.innerHTML="";let o=document.createElement("span");if(o.textContent=e,T.appendChild(o),t){let n=document.createElement("button");n.type="button",n.className="toast__btn",n.textContent=t,n.addEventListener("click",()=>{Ct(),a?.()}),T.appendChild(n)}Be&&(T.matches(":popover-open")&&T.hidePopover(),T.showPopover()),requestAnimationFrame(()=>T.classList.add("is-on")),clearTimeout(Tt),Tt=setTimeout(Ct,3600)}function Ct(){T&&(T.classList.remove("is-on"),Be&&(Et=setTimeout(()=>T.matches(":popover-open")&&T.hidePopover(),450)))}var S,Fe,Se,It;function Rt(){S=document.createElement("dialog"),S.className="drawer glass",S.setAttribute("aria-labelledby","bag-title"),S.innerHTML=`
+    <header class="drawer__head">
+      <h2 id="bag-title">\u041A\u043E\u0440\u0437\u0438\u043D\u0430 <span class="drawer__count" data-bag-count></span></h2>
+      <button class="icon-btn" type="button" data-bag-close aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043A\u043E\u0440\u0437\u0438\u043D\u0443">${k.close}</button>
+    </header>
+    <div class="drawer__list" data-bag-list></div>
+    <footer class="drawer__foot" data-bag-foot></footer>`,document.body.appendChild(S),Fe=u("[data-bag-list]",S),Se=u("[data-bag-foot]",S),It=u("[data-bag-count]",S),S.addEventListener("click",e=>{if(e.target===S||e.target.closest("[data-bag-close]"))return De();let t=e.target.closest("[data-line]"),a=t?.dataset.line;if(e.target.closest("[data-inc]"))y.setQty(a,y.lines.find(o=>o.key===a).qty+1);else if(e.target.closest("[data-dec]")){let o=y.lines.find(n=>n.key===a).qty;o<=1?At(t):y.setQty(a,o-1)}else e.target.closest("[data-remove]")?At(t):e.target.closest("[data-checkout]")?ze("\u042D\u0442\u043E \u043A\u043E\u043D\u0446\u0435\u043F\u0442: \u043E\u0444\u043E\u0440\u043C\u043B\u0435\u043D\u0438\u0435 \u0437\u0430\u043A\u0430\u0437\u0430 \u043F\u043E\u043A\u0430 \u043D\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E."):e.target.closest("a[href^='#/']")&&De()}),S.addEventListener("cancel",e=>{e.preventDefault(),De()}),document.addEventListener("click",e=>{e.target.closest("[data-open-bag]")&&Gt()}),y.on("bag",qt),qt()}function At(e){let t=e.dataset.line;if(j.reduced)return y.remove(t);e.classList.add("is-removing"),e.addEventListener("transitionend",()=>y.remove(t),{once:!0}),setTimeout(()=>y.remove(t),450)}var Ne=0;function ia(e,t){let a=Ne;if(Ne=t,j.reduced||a===t){e.textContent=x(t);return}let o=performance.now(),n=420,s=i=>{let c=Math.min((i-o)/n,1),l=1-Math.pow(1-c,3);e.textContent=x(Math.round(a+(t-a)*l)),c<1&&requestAnimationFrame(s)};requestAnimationFrame(s)}function qt(){let e=y.lines,t=y.count;for(let o of document.querySelectorAll("[data-bag-badge]"))o.textContent=t||"",o.hidden=!t;if(It.textContent=t?`\xB7 ${t} ${U(t,"\u0442\u043E\u0432\u0430\u0440","\u0442\u043E\u0432\u0430\u0440\u0430","\u0442\u043E\u0432\u0430\u0440\u043E\u0432")}`:"",!e.length){Fe.innerHTML=`<div class="drawer__empty">
+      <p class="drawer__empty-title">\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0435 \u043F\u043E\u043A\u0430 \u043F\u0443\u0441\u0442\u043E</p>
+      <p>\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u043E\u0432\u0430\u0440 \u0432 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0435 \u2014 \u043E\u043D \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u0437\u0434\u0435\u0441\u044C.</p>
+      <a class="btn btn--ink" href="${_("/catalog")}">\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u0442\u0430\u043B\u043E\u0433</a></div>`,Se.innerHTML="",Ne=0;return}Fe.innerHTML=e.map(o=>`
+    <div class="line" data-line="${m(o.key)}" style="--accent:${o.color.hex}">
+      <div class="line__inner">
+        <a class="line__thumb${o.p.opaque?" media--opaque":""}" href="${_(`/p/${o.id}`,{c:o.color.key})}">
+          <img src="${R(G(o.p,o.color,o.config),160)}" alt="" width="64" height="64" loading="lazy"></a>
+        <div class="line__info">
+          <p class="line__title">${m(o.p.title)}</p>
+          <p class="line__meta">${m(o.color.name)}${o.p.configs.length>1?` \xB7 ${m(o.config.label)}`:""}</p>
+          <p class="line__price">${x(o.total)}</p>
+        </div>
+        <div class="line__ctrl">
+          <div class="stepper" role="group" aria-label="\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E: ${m(o.p.title)}">
+            <button type="button" data-dec aria-label="\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C">${k.minus}</button>
+            <output aria-live="polite">${o.qty}</output>
+            <button type="button" data-inc aria-label="\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442\u044C" ${o.qty>=9?"disabled":""}>${k.plus}</button>
+          </div>
+          <button class="line__remove" type="button" data-remove aria-label="\u0423\u0434\u0430\u043B\u0438\u0442\u044C ${m(o.p.title)}">${k.trash}</button>
+        </div>
+      </div>
+    </div>`).join("");let a=y.total;Se.innerHTML=`
+    <dl class="sumrow"><dt>\u0418\u0442\u043E\u0433\u043E</dt><dd data-total></dd></dl>
+    <p class="drawer__mo">\u0438\u043B\u0438 ${x(D(a))}/\u043C\u0435\u0441 \u043D\u0430 24 \u043C\u0435\u0441. \u0447\u0435\u0440\u0435\u0437 Alif (\u0434\u043E 33 \u043C\u043B\u043D \u0441\u0443\u043C)</p>
+    <p class="drawer__note">${k.truck} \u041F\u043E \u0422\u0430\u0448\u043A\u0435\u043D\u0442\u0443 \u2014 \u0432 \u0441\u0440\u0435\u0434\u043D\u0435\u043C \u0437\u0430 2 \u0447\u0430\u0441\u0430, \u0441\u0430\u043C\u043E\u0432\u044B\u0432\u043E\u0437 \u0447\u0435\u0440\u0435\u0437 30 \u043C\u0438\u043D\u0443\u0442.</p>
+    <button class="btn btn--ink btn--wide" type="button" data-checkout>\u041E\u0444\u043E\u0440\u043C\u0438\u0442\u044C \u0437\u0430\u043A\u0430\u0437</button>`,ia(u("[data-total]",Se),a)}function Gt(){S.open||(S.classList.remove("is-closing"),S.showModal())}function De(){if(S.open){if(j.reduced)return S.close();S.classList.add("is-closing"),setTimeout(()=>{S.close(),S.classList.remove("is-closing")},260)}}function Le(e,t,a,o){y.add(e,t,a);let n=document.querySelector(".hdr [data-open-bag]"),s=n?.querySelector("[data-bag-badge]");if(o&&n&&!j.reduced){let c=o.getBoundingClientRect(),l=n.getBoundingClientRect(),p=o.cloneNode();p.removeAttribute("data-media"),Object.assign(p.style,{position:"fixed",left:`${c.left}px`,top:`${c.top}px`,width:`${c.width}px`,height:`${c.height}px`,objectFit:"contain",zIndex:90,pointerEvents:"none",margin:0}),document.body.appendChild(p);let d=l.left+l.width/2-(c.left+c.width/2),f=l.top+l.height/2-(c.top+c.height/2);p.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${d*.55}px, ${f*.55-60}px) scale(.45)`,opacity:.9,offset:.55},{transform:`translate(${d}px, ${f}px) scale(.08)`,opacity:.2}],{duration:720,easing:"cubic-bezier(.45,0,.2,1)"}).finished.then(()=>{p.remove(),s?.animate([{transform:"scale(1)"},{transform:"scale(1.45)"},{transform:"scale(1)"}],{duration:380,easing:"ease-out"})})}let i=y.lines.find(c=>c.key===`${e}|${t}|${a}`);ze(`\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E: ${i.p.title}, ${i.color.name}`,{action:"\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u043E\u0440\u0437\u0438\u043D\u0443",onAction:Gt})}var te=(e,t)=>_(`/p/${e.id}`,{c:t});function ge(e,t,a){let{price:o,old:n}=A(e,t,a),s=[];return e.note&&s.push(`<span class="badge badge--note">${m(e.note)}</span>`),n&&o&&s.push(`<span class="badge badge--sale">\u2212${Math.round((n-o)/n*100)}%</span>`),s.join("")}function ye(e,t,a,{from:o=!1}={}){let{price:n,old:s}=A(e,t,a);return n==null?'<span class="price__now">\u0426\u0435\u043D\u0430 \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443</span>':`<span class="price__now">${o?"\u043E\u0442 ":""}${x(n)}</span>${s?`<s class="price__old">${x(s)}</s>`:""}`}var Ht=(e,t,a)=>{let{price:o}=A(e,t,a);return o==null?"\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u0435 \u0446\u0435\u043D\u0443 \u0443 \u043A\u043E\u043D\u0441\u0443\u043B\u044C\u0442\u0430\u043D\u0442\u0430":`\u0438\u043B\u0438 ${x(D(o))}/\u043C\u0435\u0441 \u043D\u0430 24 \u043C\u0435\u0441.`};function ke(e,t,{size:a="s",named:o=!1}={}){let n=e.colors.length;return`<div class="swatches swatches--${a}" role="radiogroup" aria-label="\u0426\u0432\u0435\u0442: ${n} ${U(n,"\u0432\u0430\u0440\u0438\u0430\u043D\u0442","\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430","\u0432\u0430\u0440\u0438\u0430\u043D\u0442\u043E\u0432")}">
+    ${e.colors.map(s=>`<button type="button" class="swatch" role="radio" data-color="${m(s.key)}"
+        aria-checked="${s.key===t}" tabindex="${s.key===t?0:-1}" aria-label="${m(s.name)}"
+        style="--sw:${s.hex}"><span class="swatch__dot"></span>${o?`<span class="swatch__name">${m(s.name)}</span>`:""}</button>`).join("")}
+  </div>`}function ce(e,{eager:t=!1}={}){let a=y.selection(e.id),o=$(e,a.color),n=e.configs[0],s=e.configs.length>1;return`<article class="pcard" data-card="${e.id}" data-color="${o.key}" data-tilt style="--accent:${o.hex}">
+    <a class="pcard__stage" href="${te(e,o.key)}" tabindex="-1" aria-hidden="true">
+      <span class="pcard__aura"></span>
+      ${se({id:e.id,path:G(e,o,n),alt:`${e.title}, ${o.name}`,w:480,eager:t,opaque:e.opaque,label:e.title})}
+    </a>
+    <div class="pcard__badges" data-badges>${ge(e,o,n)}</div>
+    <div class="pcard__body">
+      <h3 class="pcard__title"><a class="pcard__link" href="${te(e,o.key)}">${m(e.title)}</a></h3>
+      <p class="pcard__meta"><span data-cname>${m(o.name)}</span>${s?` \xB7 ${m(`${e.configs[0].label} \u2013 ${e.configs.at(-1).label}`)}`:""}</p>
+      ${ke(e,o.key)}
+      <p class="price" data-price>${ye(e,o,n,{from:s})}</p>
+      <p class="pcard__mo" data-mo>${Ht(e,o,n)}</p>
+    </div>
+    <button class="pcard__add" type="button" data-add aria-label="\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u043A\u043E\u0440\u0437\u0438\u043D\u0443: ${m(e.title)}, ${m(o.name)}"
+      ${A(e,o,n).price==null?"disabled":""}>${k.plus}</button>
+  </article>`}function Ue(e,t){let a=w(e.dataset.card),o=$(a,t),n=a.configs[0];if(e.dataset.color===o.key)return;e.dataset.color=o.key,e.style.setProperty("--accent",o.hex),ie(u(".media",e),G(a,o,n),`${a.title}, ${o.name}`,480),u("[data-cname]",e).textContent=o.name,u("[data-price]",e).innerHTML=ye(a,o,n,{from:a.configs.length>1}),u("[data-mo]",e).textContent=Ht(a,o,n),u("[data-badges]",e).innerHTML=ge(a,o,n);for(let i of E("a",e))i.setAttribute("href",te(a,o.key));let s=u("[data-add]",e);s.disabled=A(a,o,n).price==null,s.setAttribute("aria-label",`\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u043A\u043E\u0440\u0437\u0438\u043D\u0443: ${a.title}, ${o.name}`);for(let i of E(".swatch",e)){let c=i.dataset.color===o.key;i.setAttribute("aria-checked",c),i.tabIndex=c?0:-1}y.select(a.id,{color:o.key})}function Ot(){document.addEventListener("pointerover",e=>{let t=e.target.closest?.("[data-card]");if(!t)return;if(!t.dataset.preloaded){t.dataset.preloaded="1";let o=w(t.dataset.card);re(o.colors.map(n=>G(o,n,o.configs[0])),480)}let a=e.target.closest(".swatch");a&&e.pointerType==="mouse"&&Ue(t,a.dataset.color)}),document.addEventListener("click",e=>{let t=e.target.closest(".pcard .swatch");if(t){Ue(t.closest("[data-card]"),t.dataset.color);return}let a=e.target.closest(".pcard [data-add]");if(a){let o=a.closest("[data-card]"),n=w(o.dataset.card),s=$(n,o.dataset.color||y.selection(n.id).color).key;Le(n.id,s,z(n).key,u("[data-media]",o))}}),document.addEventListener("focusin",e=>{let t=e.target.closest?.(".pcard .swatch");t&&e.target.matches(":focus-visible")&&Ue(t.closest("[data-card]"),t.dataset.color)}),document.addEventListener("keydown",e=>{let t=e.target.closest?.(".swatch");if(!t||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;let a=E(".swatch",t.parentElement),o=a.indexOf(t),n=a[(o+(e.key==="ArrowRight"||e.key==="ArrowDown"?1:-1)+a.length)%a.length];e.preventDefault(),n.focus(),n.click()})}var Ye={};_e(Ye,{accent:()=>ga,mount:()=>va,render:()=>ya,sharedTarget:()=>xa,title:()=>ba});var ae="iphone-18-pro",ma=["iphone-18-pro-max","macbook-pro-14-m6","ipad-air-13-m4","airpods-max-2"],ha={iphone:["iphone-17","lavender"],mac:["macbook-air-13-m5","sky-blue"],ipad:["ipad-air-13-m4","purple"],watch:["apple-watch-s12","light-gold"],airpods:["airpods-max-2","orange"],home:["yandex-station-midi","emerald"],acc:["belkin-qi2-25w","sand"]},ba="iSpace \u2014 Apple Premium Reseller \u0432 \u0423\u0437\u0431\u0435\u043A\u0438\u0441\u0442\u0430\u043D\u0435";function ga(){let e=w(ae);return $(e,y.selection(ae).color).hex}function ya(){let e=w(ae),t=$(e,y.selection(ae).color),a=e.configs[0],o=ma.map(w);return`
+  <section class="hero wrap" aria-labelledby="hero-title" data-hero>
+    <div class="hero__copy">
+      <p class="hero__kicker">Apple Premium Reseller \u0432 \u0423\u0437\u0431\u0435\u043A\u0438\u0441\u0442\u0430\u043D\u0435</p>
+      <h1 class="h1" id="hero-title">${m(e.title)}</h1>
+      <p class="lead">\u0427\u0435\u0442\u044B\u0440\u0435 \u0446\u0432\u0435\u0442\u0430 \u0438 \u0434\u043E 2 \u0422\u0411 \u043F\u0430\u043C\u044F\u0442\u0438. \u041F\u043E \u0422\u0430\u0448\u043A\u0435\u043D\u0442\u0443 \u043F\u0440\u0438\u0432\u0435\u0437\u0451\u043C \u0432 \u0441\u0440\u0435\u0434\u043D\u0435\u043C \u0437\u0430 2 \u0447\u0430\u0441\u0430.</p>
+      <div class="hero__pick">
+        ${ke(e,t.key)}
+        <span class="hero__cname" data-cname>${m(t.name)}</span>
+      </div>
+      <p class="price hero__price" data-price>${ye(e,t,a,{from:!0})}</p>
+      <p class="muted hero__mo" data-mo>\u0438\u043B\u0438 ${x(D(A(e,t,a).price))}/\u043C\u0435\u0441 \u043D\u0430 24 \u043C\u0435\u0441.</p>
+      <div class="hero__cta">
+        <a class="btn btn--ink" href="${te(e,t.key)}" data-hero-buy>\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043A\u043E\u043D\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u044E</a>
+        <button class="btn btn--glass glass" type="button" data-3d>${k.cube}<span>\u041F\u043E\u043A\u0440\u0443\u0442\u0438\u0442\u044C \u0432 3D</span></button>
+      </div>
+    </div>
+
+    <a class="hero__stage" href="${te(e,t.key)}" data-tilt="10" data-hero-link aria-label="${m(e.title)}, ${m(t.name)} \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u0442\u043E\u0432\u0430\u0440\u0430">
+      <span class="hero__aura" aria-hidden="true"></span>
+      <span class="hero__disc glass" aria-hidden="true"></span>
+      <span class="hero__photo">${se({id:e.id,path:G(e,t),alt:`${e.title}, ${t.name}`,w:480,eager:!0,label:e.title})}</span>
+      <span class="hero__chip glass hero__chip--a" aria-hidden="true"><b>${e.colors.length}</b> \u0446\u0432\u0435\u0442\u0430</span>
+      <span class="hero__chip glass hero__chip--b" aria-hidden="true">\u0434\u043E <b>2 \u0422\u0411</b></span>
+      <span class="hero__chip glass hero__chip--c" aria-hidden="true">\u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044F \u0432&nbsp;<b>UZIMEI</b></span>
+    </a>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="flag-title">
+    <div class="sec-head">
+      <h2 class="h2" id="flag-title">\u0424\u043B\u0430\u0433\u043C\u0430\u043D\u044B \u0441\u0435\u0437\u043E\u043D\u0430</h2>
+      <p>\u041D\u0430\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430 \u043A\u0440\u0443\u0436\u043E\u043A \u0446\u0432\u0435\u0442\u0430 \u2014 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430 \u043F\u043E\u043A\u0430\u0436\u0435\u0442 \u044D\u0442\u043E\u0442 \u0446\u0432\u0435\u0442, \u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0442\u043E\u0432\u0430\u0440\u0430 \u043E\u0442\u043A\u0440\u043E\u0435\u0442\u0441\u044F \u0432 \u043D\u0451\u043C \u0436\u0435.</p>
+    </div>
+    <div class="rail">${o.map(n=>ce(n)).join("")}</div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="eco-title">
+    <div class="sec-head">
+      <h2 class="h2" id="eco-title">\u0412\u0441\u044F \u044D\u043A\u043E\u0441\u0438\u0441\u0442\u0435\u043C\u0430 \u0432 \u043E\u0434\u043D\u043E\u043C \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0435</h2>
+      <a class="btn btn--glass glass" href="${_("/catalog")}">\u0412\u0435\u0441\u044C \u043A\u0430\u0442\u0430\u043B\u043E\u0433 \xB7 ${F.length} ${U(F.length,"\u0442\u043E\u0432\u0430\u0440","\u0442\u043E\u0432\u0430\u0440\u0430","\u0442\u043E\u0432\u0430\u0440\u043E\u0432")}</a>
+    </div>
+    <div class="bento">
+      ${B.map(n=>{let s=F.filter(f=>f.cat===n.key),[i,c]=ha[n.key],l=w(i),p=$(l,c),d=Math.min(...s.map(ee));return`<a class="tile tile--${n.key}" href="${_(`/catalog/${n.key}`)}" data-tilt="6" style="--accent:${p.hex}">
+          <span class="tile__text">
+            <span class="tile__name">${m(n.name)}</span>
+            <span class="tile__meta">${s.length} ${U(s.length,"\u043C\u043E\u0434\u0435\u043B\u044C","\u043C\u043E\u0434\u0435\u043B\u0438","\u043C\u043E\u0434\u0435\u043B\u0435\u0439")} \xB7 \u043E\u0442 ${x(d)}</span>
+          </span>
+          <span class="tile__img"><img src="${ka(l,p)}" alt="" loading="lazy" decoding="async" width="360" height="360"></span>
+        </a>`}).join("")}
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="why-title">
+    <h2 class="h2 why__title" id="why-title">\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u044C \u0432 iSpace</h2>
+    <ul class="why">
+      <li class="why__item glass" data-glow>${k.truck}<h3 class="h3">\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0437\u0430 ~2 \u0447\u0430\u0441\u0430</h3><p>\u041F\u043E \u0422\u0430\u0448\u043A\u0435\u043D\u0442\u0443 \u0432 \u0441\u0440\u0435\u0434\u043D\u0435\u043C \u0437\u0430 2 \u0447\u0430\u0441\u0430. \u0421\u0430\u043C\u043E\u0432\u044B\u0432\u043E\u0437 \u2014 \u0447\u0435\u0440\u0435\u0437 30 \u043C\u0438\u043D\u0443\u0442, \u043F\u043E \u0423\u0437\u0431\u0435\u043A\u0438\u0441\u0442\u0430\u043D\u0443 \u2014 \u043A\u0443\u0440\u044C\u0435\u0440\u043E\u043C Fargo \u0437\u0430 1\u20133 \u0434\u043D\u044F.</p></li>
+      <li class="why__item glass" data-glow>${k.card}<h3 class="h3">\u0420\u0430\u0441\u0441\u0440\u043E\u0447\u043A\u0430 \u0434\u043E 24 \u043C\u0435\u0441.</h3><p>Alif \u2014 \u0434\u043E 33 \u043C\u043B\u043D \u0441\u0443\u043C \u043D\u0430 1\u201324 \u043C\u0435\u0441., Uzum \u2014 \u0434\u043E 25 \u043C\u043B\u043D \u0441\u0443\u043C \u043D\u0430 6 \u0438\u043B\u0438 12 \u043C\u0435\u0441.</p></li>
+      <li class="why__item glass" data-glow>${k.shield}<h3 class="h3">\u0413\u0430\u0440\u0430\u043D\u0442\u0438\u044F \u0438 \u0441\u0435\u0440\u0432\u0438\u0441</h3><p>\u0413\u0430\u0440\u0430\u043D\u0442\u0438\u044F \u0434\u043E 12 \u043C\u0435\u0441\u044F\u0446\u0435\u0432 \u0438 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0439 \u0441\u0435\u0440\u0432\u0438\u0441\u043D\u044B\u0439 \u0446\u0435\u043D\u0442\u0440 iSupport.</p></li>
+      <li class="why__item glass" data-glow>${k.gift}<h3 class="h3">\u0411\u043E\u043D\u0443\u0441\u044B 0,5\u20132%</h3><p>\u0411\u043E\u043D\u0443\u0441\u0430\u043C\u0438 \u043C\u043E\u0436\u043D\u043E \u043E\u043F\u043B\u0430\u0442\u0438\u0442\u044C \u0434\u043E 30% \u043F\u043E\u043A\u0443\u043F\u043A\u0438. \u041A\u0430\u0440\u0442\u0430 \u043B\u043E\u044F\u043B\u044C\u043D\u043E\u0441\u0442\u0438 \u2014 \u0432 Apple Wallet.</p></li>
+    </ul>
+  </section>
+
+  <section class="sec wrap">
+    <div class="store glass" data-glow>
+      <div class="store__text">
+        <h2 class="h2">\u041F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u0435 \u043F\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0432\u0436\u0438\u0432\u0443\u044E</h2>
+        <p class="lead">${k.pin}<span>Tashkent City Mall, \u0443\u043B. \u0411\u0430\u0442\u044B\u0440\u0430 \u0417\u0430\u043A\u0438\u0440\u043E\u0432\u0430, 7. \u041A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C \u0441 10:00 \u0434\u043E 23:00.</span></p>
+        <p class="store__contacts"><a href="tel:+998781138331">+998 78 113-83-31</a><a href="https://t.me/+998900458111" rel="noopener">Telegram</a><a href="mailto:info@ispace.uz">info@ispace.uz</a></p>
+      </div>
+      <a class="btn btn--ink" href="${_("/catalog")}">\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u0442\u0430\u043B\u043E\u0433 ${k.arrow}</a>
+    </div>
+  </section>`}var ka=(e,t)=>R(G(e,t),360);function va(e){let t=u("[data-hero]",e),a=w(ae);re(a.colors.map(n=>G(a,n)),480);let o=n=>{let s=$(a,n),i=a.configs[0];if(t.dataset.color!==s.key){t.dataset.color=s.key,document.documentElement.style.setProperty("--accent",s.hex),ie(u(".media",t),G(a,s),`${a.title}, ${s.name}`,480),u("[data-cname]",t).textContent=s.name,u("[data-price]",t).innerHTML=ye(a,s,i,{from:!0});for(let c of E("[data-hero-buy], [data-hero-link]",t))c.href=te(a,s.key);u("[data-hero-link]",t).setAttribute("aria-label",`${a.title}, ${s.name} \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u0442\u043E\u0432\u0430\u0440\u0430`);for(let c of E(".swatch",t)){let l=c.dataset.color===s.key;c.setAttribute("aria-checked",l),c.tabIndex=l?0:-1}y.select(ae,{color:s.key})}};t.dataset.color=y.selection(ae).color,t.addEventListener("pointerover",n=>{let s=n.target.closest(".swatch");s&&n.pointerType==="mouse"&&o(s.dataset.color)}),t.addEventListener("click",n=>{let s=n.target.closest(".swatch");s&&o(s.dataset.color),n.target.closest("[data-3d]")&&Promise.resolve().then(()=>(Ze(),Qe)).then(i=>i.open("phone",a.title,$(a,t.dataset.color).hex))})}var xa=(e,t)=>u(`[data-media="${CSS.escape(t)}"]`,e);var we={};_e(we,{accent:()=>$a,mount:()=>Ma,render:()=>_a,sharedTarget:()=>Sa,title:()=>Kt,update:()=>pe});var wa={iphone:"\u0430\u0439\u0444\u043E\u043D iphone \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0441\u043C\u0430\u0440\u0442\u0444\u043E\u043D",mac:"\u043C\u0430\u043A \u043C\u0430\u043A\u0431\u0443\u043A macbook \u043D\u043E\u0443\u0442\u0431\u0443\u043A",ipad:"\u0430\u0439\u043F\u0430\u0434 ipad \u043F\u043B\u0430\u043D\u0448\u0435\u0442",watch:"\u0447\u0430\u0441\u044B watch \u044D\u043F\u043B \u0432\u043E\u0442\u0447",airpods:"\u043D\u0430\u0443\u0448\u043D\u0438\u043A\u0438 \u044D\u0438\u0440\u043F\u043E\u0434\u0441 airpods",home:"\u043A\u043E\u043B\u043E\u043D\u043A\u0430 \u0441\u0442\u0430\u043D\u0446\u0438\u044F \u0430\u043B\u0438\u0441\u0430 \u044F\u043D\u0434\u0435\u043A\u0441 klipsch \u0437\u0432\u0443\u043A \u0443\u043C\u043D\u044B\u0439 \u0434\u043E\u043C",acc:"\u0437\u0430\u0440\u044F\u0434\u043A\u0430 \u0437\u0430\u0440\u044F\u0434\u043D\u043E\u0435 \u0431\u0435\u0441\u043F\u0440\u043E\u0432\u043E\u0434\u043D\u0430\u044F magsafe qi2"},Ee=e=>({cat:B.some(t=>t.key===e.parts[1])?e.parts[1]:"",q:e.query.q||"",sort:e.query.sort||"pop",sale:e.query.sale==="1"});function Je({cat:e,q:t,sort:a,sale:o}){let n=t.toLowerCase().trim().split(/\s+/).filter(Boolean),s=F.filter(i=>{if(e&&i.cat!==e||o&&!vt(i))return!1;if(!n.length)return!0;let c=`${i.title} ${i.tagline} ${wa[i.cat]} ${i.colors.map(l=>l.name).join(" ")}`.toLowerCase();return n.every(l=>c.includes(l))});return a==="asc"&&(s=[...s].sort((i,c)=>ee(i)-ee(c))),a==="desc"&&(s=[...s].sort((i,c)=>ee(c)-ee(i))),s}var Kt=e=>{let t=B.find(a=>a.key===Ee(e).cat);return`${t?t.name:"\u041A\u0430\u0442\u0430\u043B\u043E\u0433"} \u2014 iSpace`},$a=()=>null,Wt=e=>F.filter(t=>!e||t.cat===e).length;function Qt(e){return e.length?e.map((t,a)=>ce(t,{eager:a<4})).join(""):`<div class="empty glass"><p class="h3">\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C</p>
+    <p>\u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0434\u0440\u0443\u0433\u043E\u0435 \u0441\u043B\u043E\u0432\u043E \u0438\u043B\u0438 \u0441\u0431\u0440\u043E\u0441\u044C\u0442\u0435 \u0444\u0438\u043B\u044C\u0442\u0440\u044B.</p><a class="btn btn--ink" href="${_("/catalog")}">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0444\u0438\u043B\u044C\u0442\u0440\u044B</a></div>`}function _a(e){let t=Ee(e),a=Je(t);return`
+  <section class="catalog wrap" aria-labelledby="cat-title">
+    <header class="catalog__head">
+      <h1 class="h2" id="cat-title">${m(B.find(o=>o.key===t.cat)?.name||"\u041A\u0430\u0442\u0430\u043B\u043E\u0433")}</h1>
+      <p class="muted" data-found aria-live="polite">${Zt(a.length)}</p>
+    </header>
+    <div class="filters glass" data-glow>
+      <nav class="filters__cats" aria-label="\u041A\u0430\u0442\u0435\u0433\u043E\u0440\u0438\u0438">
+        <a class="chip" href="${_("/catalog",et(t,""))}" aria-current="${!t.cat}">\u0412\u0441\u0435 <small>${Wt("")}</small></a>
+        ${B.map(o=>`<a class="chip" href="${_(`/catalog/${o.key}`,et(t,o.key))}" aria-current="${t.cat===o.key}">${m(o.name)} <small>${Wt(o.key)}</small></a>`).join("")}
+      </nav>
+      <div class="filters__tools">
+        <label class="search"><span class="sr-only">\u041F\u043E\u0438\u0441\u043A \u043F\u043E \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0443</span>${k.search}
+          <input type="search" data-q value="${m(t.q)}" placeholder="\u041F\u043E\u0438\u0441\u043A: \xAB\u0430\u0439\u0444\u043E\u043D\xBB, \xAB\u043C\u0430\u043A\u0431\u0443\u043A\xBB, \xAB\u0441\u0438\u043D\u0438\u0439\xBB\u2026" autocomplete="off" enterkeyhint="search"></label>
+        <button class="chip" type="button" data-sale aria-pressed="${t.sale}">\u0421\u043E \u0441\u043A\u0438\u0434\u043A\u043E\u0439</button>
+        <label class="select"><span class="sr-only">\u0421\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0430</span>
+          <select data-sort>
+            <option value="pop" ${t.sort==="pop"?"selected":""}>\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u043F\u043E\u043F\u0443\u043B\u044F\u0440\u043D\u044B\u0435</option>
+            <option value="asc" ${t.sort==="asc"?"selected":""}>\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0434\u0435\u0448\u0435\u0432\u043B\u0435</option>
+            <option value="desc" ${t.sort==="desc"?"selected":""}>\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0434\u043E\u0440\u043E\u0436\u0435</option>
+          </select></label>
+      </div>
+    </div>
+    <div class="grid" data-grid>${Qt(a)}</div>
+    <p class="catalog__note muted">\u0426\u0435\u043D\u044B \u0438 \u0444\u043E\u0442\u043E \u2014 \u0441 ispace.uz \u043D\u0430 3 \u0434\u0435\u043A\u0430\u0431\u0440\u044F 2026 \u0433. \u041D\u0430\u043B\u0438\u0447\u0438\u0435 \u0438 \u0446\u0435\u043D\u0443 \u0443\u0442\u043E\u0447\u043D\u044F\u0439\u0442\u0435 \u0443 \u043A\u043E\u043D\u0441\u0443\u043B\u044C\u0442\u0430\u043D\u0442\u0430.</p>
+  </section>`}var et=e=>({q:e.q||null,sort:e.sort!=="pop"?e.sort:null,sale:e.sale?"1":null}),Zt=e=>`${e} ${U(e,"\u0442\u043E\u0432\u0430\u0440","\u0442\u043E\u0432\u0430\u0440\u0430","\u0442\u043E\u0432\u0430\u0440\u043E\u0432")}`,Z=null;function pe(e,t,{animate:a=!0}={}){let o=Ee(t),n=u("[data-grid]",e);Z=o;let s=()=>{n.innerHTML=Qt(Je(o)),u("[data-found]",e).textContent=Zt(Je(o).length);for(let l of E(".filters__cats .chip",e)){let p=l.getAttribute("href").split("?")[0].split("/")[2]||"";l.setAttribute("aria-current",p===o.cat),l.setAttribute("href",_(p?`/catalog/${p}`:"/catalog",et(o)))}u("#cat-title",e).textContent=B.find(l=>l.key===o.cat)?.name||"\u041A\u0430\u0442\u0430\u043B\u043E\u0433",u("[data-sale]",e).setAttribute("aria-pressed",o.sale),u("[data-sort]",e).value=o.sort,document.title=Kt(t)};if(!a||j.reduced||!document.startViewTransition)return s();let i=()=>E("[data-card]",n).forEach(l=>{l.style.viewTransitionName=`card-${l.dataset.card}`});i(),document.documentElement.dataset.vt="grid",document.startViewTransition(()=>{s(),i()}).finished.finally(()=>{E("[data-card]",n).forEach(l=>{l.style.viewTransitionName=""}),document.documentElement.dataset.vt==="grid"&&delete document.documentElement.dataset.vt})}function Ma(e,t){Z=Ee(t);let a=u("[data-q]",e),o;a.addEventListener("input",()=>{clearTimeout(o),o=setTimeout(()=>{J({q:a.value.trim()||null}),pe(e,{...t,query:{...t.query,...Xe(),q:a.value.trim()}},{animate:!1})},140)}),u("[data-sale]",e).addEventListener("click",()=>{let n=!Z.sale;J({sale:n?"1":null}),pe(e,{parts:["catalog",Z.cat].filter(Boolean),query:{...Xe(),sale:n?"1":""}})}),u("[data-sort]",e).addEventListener("change",n=>{J({sort:n.target.value==="pop"?null:n.target.value}),pe(e,{parts:["catalog",Z.cat].filter(Boolean),query:{...Xe(),sort:n.target.value}})}),t.query.focus==="search"&&requestAnimationFrame(()=>a.focus())}var Xe=()=>({q:Z.q,sort:Z.sort,sale:Z.sale?"1":""}),Sa=(e,t)=>u(`[data-card="${CSS.escape(t)}"] [data-media]`,e);var Ae={};_e(Ae,{accent:()=>Ta,mount:()=>Aa,render:()=>Ea,sharedTarget:()=>qa,title:()=>Pa,upgrade:()=>at});var La=e=>{let t=w(e.parts[1]);return t?(e.query.c&&y.select(t.id,{color:$(t,e.query.c).key}),e.query.m&&y.select(t.id,{config:z(t,e.query.m).key}),t):null},Pa=e=>{let t=w(e.parts[1]);return t?`${t.title} \u2014 \u043A\u0443\u043F\u0438\u0442\u044C \u0432 iSpace`:"\u0422\u043E\u0432\u0430\u0440 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D \u2014 iSpace"},Ta=e=>{let t=w(e.parts[1]);return t?$(t,e.query.c||y.selection(t.id).color).hex:null},tt=(e,t,a,o,n="")=>`
+  <fieldset class="field">
+    <legend class="field__label">${t}</legend>
+    <div class="seg ${n}">${a.map(s=>`
+      <label class="seg__opt"><input type="radio" name="${e}" value="${m(s.value)}" ${s.value===o?"checked":""}>
+        <span>${m(s.label)}${s.small?`<small>${m(s.small)}</small>`:""}</span></label>`).join("")}
+    </div>
+  </fieldset>`;function Ca(e){let t=F.filter(o=>o.cat===e.cat&&o.id!==e.id),a={iphone:["airpods-pro-3","belkin-qi2-25w"],mac:["airpods-max-2","iphone-18-pro"],ipad:["macbook-air-13-m5"],watch:["iphone-17"],airpods:["iphone-air"],home:["airpods-5"],acc:["iphone-17"]}[e.cat]||[];return[...t,...a.map(w)].slice(0,4)}function Ea(e){let t=La(e);if(!t)return`<section class="wrap notfound"><h1 class="h2">\u0422\u0430\u043A\u043E\u0433\u043E \u0442\u043E\u0432\u0430\u0440\u0430 \u043D\u0435\u0442</h1>
+    <p class="lead">\u0412\u043E\u0437\u043C\u043E\u0436\u043D\u043E, \u0441\u0441\u044B\u043B\u043A\u0430 \u0443\u0441\u0442\u0430\u0440\u0435\u043B\u0430. \u041F\u043E\u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u0432\u0435\u0441\u044C \u043A\u0430\u0442\u0430\u043B\u043E\u0433.</p><a class="btn btn--ink" href="${_("/catalog")}">\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u0442\u0430\u043B\u043E\u0433</a></section>`;let a=y.selection(t.id),o=$(t,a.color),n=z(t,a.config),{price:s,old:i}=A(t,o,n),c=B.find(p=>p.key===t.cat),l=t.cat==="iphone";return`
+  <article class="pp wrap" data-pp="${t.id}" style="--accent:${o.hex}">
+    <nav class="crumbs" aria-label="\u041D\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u044F">
+      <a class="crumbs__back" href="${_(`/catalog/${t.cat}`)}" data-back>${k.back}<span>\u041D\u0430\u0437\u0430\u0434</span></a>
+      <a href="${_("/catalog")}">\u041A\u0430\u0442\u0430\u043B\u043E\u0433</a><span aria-hidden="true">/</span>
+      <a href="${_(`/catalog/${t.cat}`)}">${m(c.name)}</a>
+    </nav>
+
+    <div class="pp__grid">
+      <div class="pp__stage" data-tilt="7">
+        <span class="pp__aura" aria-hidden="true"></span>
+        <span class="pp__disc glass" aria-hidden="true"></span>
+        <div class="pp__photo">${se({id:t.id,path:G(t,o,n),alt:`${t.title}, ${o.name}`,w:480,eager:!0,opaque:t.opaque,label:t.title})}</div>
+        ${t.kind3d?`<button class="btn btn--glass glass pp__3d" type="button" data-3d>${k.cube}<span>3D</span></button>`:""}
+      </div>
+
+      <div class="pp__panel glass" data-glow>
+        <div class="pp__badges" data-badges>${ge(t,o,n)}</div>
+        <h1 class="pp__title">${m(t.title)}</h1>
+        <p class="pp__tagline">${m(t.tagline)}</p>
+
+        <div class="pp__price">
+          <p class="price price--lg" data-price></p>
+          <p class="pp__mo muted" data-mo></p>
+        </div>
+
+        <fieldset class="field">
+          <legend class="field__label">\u0426\u0432\u0435\u0442 \u2014 <span data-cname>${m(o.name)}</span></legend>
+          ${ke(t,o.key,{size:"l",named:!0})}
+        </fieldset>
+
+        ${t.configs.length>1?tt("cfg",t.configLabel||"\u0412\u0430\u0440\u0438\u0430\u043D\u0442",t.configs.map(p=>({value:p.key,label:p.label,small:A(t,o,p).price?x(A(t,o,p).price):""})),n.key):""}
+
+        ${tt("pay","\u041E\u043F\u043B\u0430\u0442\u0430",[{value:"full",label:"\u0421\u0440\u0430\u0437\u0443",small:"\u043A\u0430\u0440\u0442\u043E\u0439, Payme, Click"},{value:"split",label:"\u0420\u0430\u0441\u0441\u0440\u043E\u0447\u043A\u0430 24 \u043C\u0435\u0441.",small:"Alif, \u0434\u043E 33 \u043C\u043B\u043D \u0441\u0443\u043C"}],"full")}
+
+        ${tt("get","\u041F\u043E\u043B\u0443\u0447\u0435\u043D\u0438\u0435",[{value:"courier",label:"\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u043F\u043E \u0422\u0430\u0448\u043A\u0435\u043D\u0442\u0443",small:"\u0432 \u0441\u0440\u0435\u0434\u043D\u0435\u043C \u0437\u0430 2 \u0447\u0430\u0441\u0430"},{value:"pickup",label:"\u0421\u0430\u043C\u043E\u0432\u044B\u0432\u043E\u0437",small:"Tashkent City Mall, \u0447\u0435\u0440\u0435\u0437 30 \u043C\u0438\u043D"},{value:"region",label:"\u041F\u043E \u0423\u0437\u0431\u0435\u043A\u0438\u0441\u0442\u0430\u043D\u0443",small:"Fargo, 1\u20133 \u0434\u043D\u044F"}],"courier","seg--stack")}
+
+        <div class="pp__buy" data-buy>
+          <button class="btn btn--ink btn--wide" type="button" data-add ${s==null?"disabled":""}>${k.bag}<span>${s==null?"\u0426\u0435\u043D\u0430 \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443":"\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u043A\u043E\u0440\u0437\u0438\u043D\u0443"}</span></button>
+        </div>
+
+        <ul class="pp__facts">
+          <li>${k.shield}<span>\u0413\u0430\u0440\u0430\u043D\u0442\u0438\u044F \u0434\u043E 12 \u043C\u0435\u0441\u044F\u0446\u0435\u0432, \u0441\u0435\u0440\u0432\u0438\u0441 iSupport</span></li>
+          <li>${k.gift}<span>\u0411\u043E\u043D\u0443\u0441\u044B 0,5\u20132% \u043E\u0442 \u043F\u043E\u043A\u0443\u043F\u043A\u0438</span></li>
+          ${l?`<li>${k.check}<span>iPhone \u0441 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0435\u0439 \u0432 UZIMEI</span></li>`:""}
+          ${t.note?`<li>${k.store}<span>${m(t.note)}: \u0443\u0441\u043B\u043E\u0432\u0438\u044F \u0443\u0442\u043E\u0447\u043D\u044F\u0439\u0442\u0435 \u0443 \u043A\u043E\u043D\u0441\u0443\u043B\u044C\u0442\u0430\u043D\u0442\u0430</span></li>`:""}
+        </ul>
+      </div>
+    </div>
+
+    <section class="sec" aria-labelledby="rel-title">
+      <div class="sec-head"><h2 class="h2" id="rel-title">\u0421 \u044D\u0442\u0438\u043C \u0441\u043C\u043E\u0442\u0440\u044F\u0442</h2></div>
+      <div class="rail">${Ca(t).map(p=>ce(p)).join("")}</div>
+    </section>
+
+    <div class="buybar glass" data-buybar aria-hidden="true">
+      <div class="buybar__info"><p class="buybar__title">${m(t.title)}</p><p class="price" data-price-bar></p></div>
+      <button class="btn btn--ink" type="button" data-add tabindex="-1" ${s==null?"disabled":""}>\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443</button>
+    </div>
+  </article>`}function Aa(e,t){let a=u("[data-pp]",e);if(!a)return;let o=w(a.dataset.pp),{color:n,config:s}=y.selection(o.id),i="full";re(o.colors.map(h=>G(o,h,s)),480);let c=({photo:h=!0}={})=>{let b=$(o,n),P=z(o,s),{price:v,old:$e}=A(o,b,P);a.style.setProperty("--accent",b.hex),document.documentElement.style.setProperty("--accent",b.hex),h&&ie(u(".pp__photo .media",a),G(o,b,P),`${o.title}, ${b.name}`,480),u("[data-cname]",a).textContent=b.name,u("[data-badges]",a).innerHTML=ge(o,b,P);let fe=u("[data-price]",a),Re=u("[data-mo]",a);v==null?(fe.innerHTML='<span class="price__now">\u0426\u0435\u043D\u0430 \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443</span>',Re.textContent="\u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u0435 \u0438\u043B\u0438 \u043D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u2014 \u043F\u043E\u0434\u0441\u043A\u0430\u0436\u0435\u043C \u0446\u0435\u043D\u0443 \u0438 \u043D\u0430\u043B\u0438\u0447\u0438\u0435."):i==="split"?(fe.innerHTML=`<span class="price__now">${x(D(v))}/\u043C\u0435\u0441</span><span class="price__old price__old--plain">\xD7 24 \u043C\u0435\u0441.</span>`,Re.textContent=`\u0418\u0442\u043E\u0433\u043E \u0432 \u0440\u0430\u0441\u0441\u0440\u043E\u0447\u043A\u0443 ${x(D(v)*24)}. \u0426\u0435\u043D\u0430 \u043F\u0440\u0438 \u043E\u043F\u043B\u0430\u0442\u0435 \u0441\u0440\u0430\u0437\u0443 \u2014 ${x(v)}.`):(fe.innerHTML=`<span class="price__now">${x(v)}</span>${$e?`<s class="price__old">${x($e)}</s>`:""}`,Re.textContent=`\u0438\u043B\u0438 ${x(D(v))}/\u043C\u0435\u0441 \u043D\u0430 24 \u043C\u0435\u0441.`),u("[data-price-bar]",a).innerHTML=v==null?"\u0426\u0435\u043D\u0430 \u043F\u043E \u0437\u0430\u043F\u0440\u043E\u0441\u0443":`<span class="price__now">${x(v)}</span>`;for(let W of E("[data-add]",a))W.disabled=v==null;for(let W of E(".swatch",a.querySelector(".pp__panel"))){let ue=W.dataset.color===b.key;W.setAttribute("aria-checked",ue),W.tabIndex=ue?0:-1}for(let W of E("input[name=cfg]",a)){let ue=A(o,b,z(o,W.value)).price;W.nextElementSibling.querySelector("small").textContent=ue?x(ue):""}};c({photo:!1});let l=h=>{let b=$(o,h).key;b!==n&&(n=b,y.select(o.id,{color:n}),J({c:n}),c())},p=u(".pp__panel",a);p.addEventListener("click",h=>{let b=h.target.closest(".swatch");b&&l(b.dataset.color)}),p.addEventListener("change",h=>{h.target.name==="cfg"&&(s=h.target.value,y.select(o.id,{config:s}),J({m:s}),c()),h.target.name==="pay"&&(i=h.target.value,c({photo:!1}))}),a.addEventListener("click",h=>{h.target.closest("[data-add]")&&Le(o.id,n,s,u(".pp__photo [data-media]",a)),h.target.closest("[data-3d]")&&Promise.resolve().then(()=>(Ze(),Qe)).then(b=>b.open(o.kind3d,o.title,$(o,n).hex))});let d=u("[data-buybar]",a),f=new IntersectionObserver(([h])=>{let b=!h.isIntersecting;d.classList.toggle("is-on",b),d.setAttribute("aria-hidden",!b),u("button",d).tabIndex=b?0:-1});return f.observe(u("[data-buy]",a)),()=>f.disconnect()}var qa=e=>u(".pp__photo [data-media]",e);function at(e){let t=u(".pp__photo .media",e),a=t&&u("img[data-media]",t);if(!a)return;let o=new Image,n=t.dataset.path;o.src=R(n,960),o.decode().then(()=>{t.dataset.path!==n||!a.isConnected||(a.srcset=`${R(n,960)} 1x, ${R(n,1600)} 2x`,a.src=R(n,960))},()=>{})}var it=document.documentElement;ut()&&it.classList.add("lite");var Yt=[["/catalog","\u041A\u0430\u0442\u0430\u043B\u043E\u0433"],...B.slice(0,6).map(e=>[`/catalog/${e.key}`,e.key==="home"?"\u0414\u043E\u043C \u0438 \u0437\u0432\u0443\u043A":e.name])];document.body.insertAdjacentHTML("afterbegin",`
+  <a class="skip" href="#view">\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u0441\u043E\u0434\u0435\u0440\u0436\u0438\u043C\u043E\u043C\u0443</a>
+  <div class="aura" aria-hidden="true"></div>
+  <header class="hdr">
+    <div class="hdr__bar glass" data-glow>
+      <a class="logo" href="#/" aria-label="iSpace \u2014 \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u0443\u044E">iSpace <small>Apple Premium Reseller</small></a>
+      <nav class="hdr__nav" aria-label="\u041E\u0441\u043D\u043E\u0432\u043D\u043E\u0435 \u043C\u0435\u043D\u044E">${Yt.map(([e,t])=>`<a href="#${e}">${t}</a>`).join("")}</nav>
+      <a class="icon-btn" href="#/catalog?focus=search" aria-label="\u041F\u043E\u0438\u0441\u043A \u043F\u043E \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0443">${k.search}</a>
+      <button class="icon-btn" type="button" data-open-bag aria-label="\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u043E\u0440\u0437\u0438\u043D\u0443">${k.bag}<span class="bag-count" data-bag-badge hidden></span></button>
+      <button class="icon-btn hdr__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="\u041C\u0435\u043D\u044E">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+    <nav class="menu glass" id="menu" hidden aria-label="\u041C\u0435\u043D\u044E">${Yt.map(([e,t])=>`<a href="#${e}">${t}</a>`).join("")}</nav>
+  </header>`);document.body.insertAdjacentHTML("beforeend",`
+  <footer class="foot wrap">
+    <p><b>\u041A\u043E\u043D\u0446\u0435\u043F\u0442 \u0440\u0435\u0434\u0438\u0437\u0430\u0439\u043D\u0430 iSpace.uz.</b> \u041D\u0435 \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0439 \u0441\u0430\u0439\u0442: \u0437\u0430\u043A\u0430\u0437\u044B \u0437\u0434\u0435\u0441\u044C \u043D\u0435 \u043E\u0444\u043E\u0440\u043C\u043B\u044F\u044E\u0442\u0441\u044F, \u0444\u043E\u0440\u043C\u044B \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0442.</p>
+    <p class="muted">\u0426\u0435\u043D\u044B \u0438 \u0444\u043E\u0442\u043E \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u2014 \u0441 ispace.uz \u043D\u0430 3 \u0434\u0435\u043A\u0430\u0431\u0440\u044F 2026 \u0433. 3D-\u043C\u043E\u0434\u0435\u043B\u0438 \u0443\u043F\u0440\u043E\u0449\u0451\u043D\u043D\u044B\u0435 \u0438 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u044E\u0442 \u0444\u043E\u0440\u043C\u0443, \u0430 \u043D\u0435 \u0442\u043E\u0447\u043D\u044B\u0439 \u0432\u0438\u0434 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0430.</p>
+  </footer>`);u(".skip").addEventListener("click",e=>{e.preventDefault(),document.getElementById("view").focus()});var rt=u(".hdr__menu"),Ie=u("#menu"),ct=e=>{Ie.hidden=!e,rt.setAttribute("aria-expanded",e)};rt.addEventListener("click",()=>ct(Ie.hidden));Ie.addEventListener("click",e=>{e.target.closest("a")&&ct(!1)});addEventListener("keydown",e=>{e.key==="Escape"&&!Ie.hidden&&(ct(!1),rt.focus())});function Xt(e){for(let t of E(".hdr__nav a, .menu a")){let a=t.getAttribute("href").slice(1);(e.parts[0]==="p"?`/catalog/${w(e.parts[1])?.cat}`:e.path)===a?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current")}}var Y=document.getElementById("view"),Ia=e=>e.parts[0]==="catalog"?we:e.parts[0]==="p"?Ae:Ye,qe=null,ot=null,nt=null;function Ra(e,t,a){return a?a.dataset.media:t.parts[0]==="p"?t.parts[1]:e?.parts[0]==="p"?e.parts[1]:null}var st=e=>{if(!e)return null;let t=e.getBoundingClientRect();return t.bottom>0&&t.top<innerHeight&&t.width>0?e:null};async function Ga({route:e,direction:t,source:a,scroll:o,initial:n}){let s=Ia(e);if(_t(),qe===we&&s===we&&!n){pe(Y,e),ot=e,Xt(e);return}let i=Ra(ot,e,a),c=i?st(a)||st(Y.querySelector(`[data-media="${CSS.escape(i)}"]`)):null,l=s.accent?.(e),p=async()=>{nt?.(),nt=null,Y.innerHTML=s.render(e),nt=s.mount?.(Y,e)||null,document.title=typeof s.title=="function"?s.title(e):s.title,l&&it.style.setProperty("--accent",l),window.scrollTo(0,o??0),Xt(e);let f=i&&s.sharedTarget?.(Y,i);f&&!f.complete&&await Promise.race([f.decode().catch(()=>{}),new Promise(h=>setTimeout(h,260))])},d=qe;qe=s,ot=e,await yt({update:p,direction:n||!d?"none":t,from:c,to:()=>st(i&&s.sharedTarget?.(Y,i))}),s===Ae&&at(Y),n||Y.focus({preventScroll:!0})}document.addEventListener("click",e=>{let t=e.target.closest("a[data-back]");!t||!(history.state?.i>0)||(e.preventDefault(),e.stopImmediatePropagation(),dt(t.getAttribute("href")))},!0);$t();Ot();Rt();pt(Ga);window.__app={parse:X,get page(){return qe}};setTimeout(()=>it.classList.remove("intro"),1800);
+</script>
+<style>
+/* ==================================================================
+   Токены. Акцент (--accent) берётся из цвета выбранного товара и
+   плавно перетекает: свойство зарегистрировано через @property.
+   ================================================================== */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #7d93b8; }
+
+:root {
+  /* поверхности и текст */
+  --paper: #eef1f5;
+  --paper-2: #f7f8fa;
+  --ink: #14161b;
+  --ink-2: #4a505b;
+  --ink-3: #6f7684;           /* 4.6:1 на --paper */
+  --line: rgba(18, 22, 30, .09);
+  --sale: #c9322a;            /* 5:1 на белом */
+  --focus: #0b62ff;
+
+  /* акцент товара: по умолчанию холодный «титан» */
+  --accent: #7d93b8;
+  --accent-soft: color-mix(in oklab, var(--accent) 62%, #a7b3c7);
+  /* более насыщенная версия акцента для свечения (relative color syntax; без поддержки — обычный акцент) */
+  --accent-vivid: var(--accent);
+
+  /* Liquid Glass */
+  --glass-top: rgba(255, 255, 255, .74);
+  --glass-bottom: rgba(255, 255, 255, .46);
+  --glass-edge: rgba(255, 255, 255, .78);
+  --blur: 24px;
+
+  /* радиусы — по иерархии: чем крупнее блок, тем мягче угол */
+  --r-xs: 10px; --r-s: 14px; --r-m: 20px; --r-l: 28px; --r-xl: 40px; --r-pill: 999px;
+
+  --shadow-1: 0 1px 1px rgba(16, 20, 28, .04), 0 10px 28px -14px rgba(16, 20, 28, .22);
+  --shadow-2: 0 2px 6px rgba(16, 20, 28, .05), 0 34px 70px -34px rgba(16, 20, 28, .38);
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-morph: cubic-bezier(.2, .75, .15, 1);
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --maxw: 1280px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --hdr-h: 60px;
+
+  transition: --accent .7s var(--ease-out);
+}
+.pcard, .tile, .pp, .line { --accent-vivid: var(--accent); }
+@supports (color: oklch(from red l c h)) {
+  :root, .pcard, .tile, .pp, .line { --accent-vivid: oklch(from var(--accent) clamp(.55, l, .8) calc(c * 1.9) h); }
+  color-scheme: light;
+}
+
+/* ---------- сброс и основа ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 24px); }
+body {
+  margin: 0; min-height: 100dvh; overflow-x: clip;
+  font: 400 17px/1.5 var(--font); color: var(--ink); background: var(--paper);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: var(--r-pill); background: var(--ink); color: #fff; }
+.skip:focus { top: 12px; }
+
+/* ---------- живой фон: два мягких пятна цвета товара ---------- */
+.aura {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; view-transition-name: aura;
+  background:
+    radial-gradient(60vmax 45vmax at 84% -8%, color-mix(in oklab, var(--accent-vivid) 42%, transparent), transparent 70%),
+    radial-gradient(50vmax 42vmax at -10% 42%, color-mix(in oklab, var(--accent-vivid) 22%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--paper-2), var(--paper) 60%);
+}
+
+/* ---------- раскладка ---------- */
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+#view { display: block; padding-top: calc(var(--hdr-h) + 28px); min-height: 70vh; }
+.sec { margin-top: clamp(72px, 11vw, 140px); }
+
+/* ---------- типографика ---------- */
+.h1 { font-size: clamp(42px, 7.2vw, 96px); line-height: .98; letter-spacing: -.035em; font-weight: 650; text-wrap: balance; }
+.h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.04; letter-spacing: -.028em; font-weight: 650; text-wrap: balance; }
+.h3 { font-size: 21px; line-height: 1.2; letter-spacing: -.012em; font-weight: 620; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; color: var(--ink-2); max-width: 36ch; text-wrap: pretty; }
+.muted { color: var(--ink-3); }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+.sec-head p { color: var(--ink-2); max-width: 46ch; }
+#view:focus { outline: none; }
+
+/* ==================================================================
+   Liquid Glass — общий материал.
+   Слои: полупрозрачная заливка + размытие фона → световая кромка
+   (::before, маска-рамка) → блик за курсором (::after, --mx/--my).
+   ================================================================== */
+.glass {
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(185%);
+  backdrop-filter: blur(var(--blur)) saturate(185%);
+  border: 1px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .3), var(--shadow-1);
+}
+.glass::before, .pcard::before, .tile::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 1;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .15) 38%, rgba(255, 255, 255, .05) 60%, rgba(255, 255, 255, .7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.glass::after, .pcard::after, .tile::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, -20%), rgba(255, 255, 255, .6), transparent 46%);
+  opacity: 0; transition: opacity .45s var(--ease-out);
+  mix-blend-mode: soft-light;
+}
+.is-tilting::after { opacity: 1; }
+
+/* лёгкий режим и браузеры без backdrop-filter: плотная заливка вместо размытия */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(250, 251, 253, .94); }
+}
+.lite .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(250, 251, 253, .95); }
+
+/* ---------- кнопки ---------- */
+.btn {
+  --h: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--h); padding: 0 24px; border-radius: var(--r-pill); border: 0;
+  font-weight: 600; font-size: 16px; letter-spacing: -.005em; white-space: nowrap;
+  transition: transform .2s var(--ease-out), box-shadow .35s var(--ease-out), background-color .25s;
+}
+.btn svg { width: 20px; height: 20px; }
+.btn:active { transform: scale(.965); }
+.btn--ink { background: var(--ink); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 12px 26px -14px rgba(10, 12, 18, .7); }
+.btn--ink:hover { background: #262a33; box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 18px 34px -14px color-mix(in oklab, var(--accent) 70%, #0b0d12); }
+.btn--glass { color: var(--ink); }
+.btn--glass:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .62)); }
+.btn--wide { width: 100%; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+.icon-btn {
+  position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border-radius: var(--r-pill); border: 0; background: transparent; color: var(--ink);
+  transition: background-color .2s, transform .2s var(--ease-out);
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:hover { background: rgba(20, 22, 27, .06); }
+.icon-btn:active { transform: scale(.92); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  border-radius: var(--r-pill); border: 1px solid var(--line); background: rgba(255, 255, 255, .55);
+  font-size: 15px; font-weight: 520; color: var(--ink-2); white-space: nowrap;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease-out);
+}
+.chip:hover { background: rgba(255, 255, 255, .9); color: var(--ink); }
+.chip:active { transform: scale(.96); }
+.chip[aria-current="true"], .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip small { font-size: 12px; opacity: .65; font-variant-numeric: tabular-nums; }
+
+/* ---------- шапка ---------- */
+.hdr { position: fixed; z-index: 50; inset: 12px 0 auto; pointer-events: none; view-transition-name: hdr; }
+.hdr__bar {
+  pointer-events: auto; display: flex; align-items: center; gap: 8px;
+  max-width: calc(var(--maxw) - 2 * var(--gutter)); margin: 0 auto; height: var(--hdr-h);
+  padding: 0 8px 0 22px; border-radius: var(--r-pill);
+}
+@media (max-width: 1320px) { .hdr__bar { margin-inline: var(--gutter); } }
+.logo { font-weight: 700; font-size: 21px; letter-spacing: -.03em; margin-right: auto; display: inline-flex; align-items: baseline; gap: 8px; }
+.logo small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.hdr__nav { display: flex; gap: 2px; margin-right: 6px; }
+.hdr__nav a { padding: 8px 13px; border-radius: var(--r-pill); font-size: 15px; color: var(--ink-2); transition: color .2s, background-color .2s; }
+.hdr__nav a:hover { color: var(--ink); background: rgba(20, 22, 27, .05); }
+.hdr__nav a[aria-current="page"] { color: var(--ink); background: rgba(255, 255, 255, .85); box-shadow: var(--shadow-1); }
+.bag-count {
+  position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+}
+.hdr__menu { display: none; }
+.menu { pointer-events: auto; margin: 8px var(--gutter) 0; border-radius: var(--r-l); padding: 10px; display: grid; gap: 2px; }
+.menu[hidden] { display: none; }
+.menu a { padding: 14px 16px; border-radius: var(--r-m); font-size: 18px; font-weight: 520; }
+.menu a:hover, .menu a[aria-current="page"] { background: rgba(255, 255, 255, .8); }
+@media (max-width: 560px) { .logo small { display: none; } }
+@media (max-width: 980px) {
+  .hdr__nav { display: none; }
+  .hdr__menu { display: inline-grid; }
+}
+
+/* ---------- свотчи ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 2px; margin-left: -6px; }
+.swatch {
+  --d: 20px; position: relative; z-index: 3; display: inline-grid; place-items: center;
+  width: calc(var(--d) + 14px); height: calc(var(--d) + 14px); padding: 0;
+  border: 0; border-radius: var(--r-pill); background: none;
+}
+.swatch__dot {
+  width: var(--d); height: var(--d); border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .7), transparent 46%), var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14), 0 1px 2px rgba(0, 0, 0, .18);
+  transition: transform .3s var(--ease-out);
+}
+.swatch::before {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%;
+  box-shadow: 0 0 0 1.6px var(--ink); opacity: 0; transform: scale(.75);
+  transition: opacity .25s, transform .35s var(--ease-out);
+}
+.swatch:hover .swatch__dot { transform: scale(1.14); }
+.swatch[aria-checked="true"]::before { opacity: 1; transform: scale(1); }
+.swatch:focus-visible { outline-offset: 0; border-radius: 50%; }
+@media (pointer: coarse) { .swatch { width: 44px; height: 44px; } }
+
+/* именованные свотчи (страница товара) */
+.swatches--l { gap: 8px; margin-left: 0; }
+.swatches--l .swatch {
+  --d: 26px; width: auto; height: 48px; padding: 0 16px 0 10px; gap: 10px; display: inline-flex; align-items: center;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .5); transition: border-color .2s, background-color .2s;
+}
+.swatches--l .swatch::before { display: none; }
+.swatches--l .swatch[aria-checked="true"] { border-color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+.swatch__name { font-size: 15px; font-weight: 520; }
+
+/* ---------- бейджи и цена ---------- */
+.badge {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 620; letter-spacing: .005em;
+}
+.badge--sale { background: var(--sale); color: #fff; }
+.badge--note { background: rgba(255, 255, 255, .85); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-variant-numeric: tabular-nums; }
+.price__now { font-weight: 640; letter-spacing: -.01em; }
+.price__old { color: var(--ink-3); font-size: .82em; }
+
+/* ---------- фото товара ---------- */
+.media { position: relative; aspect-ratio: 1; width: 100%; }
+.media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  transition: opacity .4s var(--ease-out), transform .55s var(--ease-out), filter .4s var(--ease-out);
+}
+.media img.is-entering { opacity: 0; transform: translateY(8px) scale(.965); filter: blur(6px); }
+.media img.is-leaving { opacity: 0; transform: scale(1.015); }
+.media--opaque img { mix-blend-mode: multiply; }
+.media.is-broken img { opacity: 0; }
+.media.is-broken::after {
+  content: attr(data-label); position: absolute; inset: 14%; display: grid; place-items: center; padding: 16px; text-align: center;
+  border-radius: var(--r-l); font-weight: 600; color: var(--ink-2);
+  background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--accent) 45%, #fff), rgba(255, 255, 255, .6) 70%);
+  border: 1px dashed color-mix(in oklab, var(--accent) 50%, #6b7280);
+}
+
+/* ==================================================================
+   Карточка товара: «стекло без размытия» (дешевле для сетки),
+   настоящий 3D-наклон, фото парит над карточкой (translateZ).
+   ================================================================== */
+.pcard {
+  position: relative; display: flex; flex-direction: column; border-radius: var(--r-l);
+  background: linear-gradient(165deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .58));
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-1);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform .7s var(--ease-out), box-shadow .45s var(--ease-out), --accent .55s var(--ease-out);
+}
+.pcard.is-tilting { transition: transform .14s linear, box-shadow .45s var(--ease-out), --accent .55s var(--ease-out); }
+.pcard:hover { box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(16, 20, 28, .05), 0 36px 60px -34px color-mix(in oklab, var(--accent) 80%, #1b2030); }
+.pcard__stage { position: relative; z-index: 2; border-radius: var(--r-l) var(--r-l) 0 0; display: grid; place-items: center; padding: 18px 18px 0; transform: translateZ(36px); }
+.pcard__stage .media { width: 86%; }
+.pcard__aura {
+  position: absolute; inset: 10% 14% 2%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-vivid) 75%, #c3cbd8), transparent);
+  opacity: .5; transform: scale(.92); transition: opacity .5s var(--ease-out), transform .7s var(--ease-out);
+}
+.pcard:hover .pcard__aura { opacity: .95; transform: scale(1.08); }
+.pcard__badges { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; z-index: 3; transform: translateZ(50px); }
+.pcard__body { position: relative; display: grid; gap: 8px; padding: 6px 20px 20px; transform: translateZ(18px); }
+.pcard__title { font-size: 18px; font-weight: 620; letter-spacing: -.015em; line-height: 1.25; padding-right: 44px; }
+.pcard__link:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.pcard__meta { font-size: 14px; color: var(--ink-3); margin-top: -4px; }
+.pcard .price { font-size: 17px; padding-right: 48px; }
+.pcard__mo { font-size: 13.5px; color: var(--ink-3); margin-top: -4px; padding-right: 48px; }
+.pcard__add {
+  position: absolute; z-index: 3; right: 14px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  display: grid; place-items: center; background: var(--ink); color: #fff; transform: translateZ(40px);
+  transition: transform .25s var(--ease-out), box-shadow .3s;
+}
+.pcard__add svg { width: 20px; height: 20px; stroke-width: 2; }
+.pcard__add:hover { box-shadow: 0 10px 22px -8px color-mix(in oklab, var(--accent) 80%, #0b0d12); }
+.pcard__add:active { transform: translateZ(40px) scale(.9); }
+.pcard__add[disabled] { opacity: .3; cursor: not-allowed; }
+@media (hover: none) { .pcard:active { transform: scale(.985); } }
+
+/* ---------- сегменты (память, оплата, получение) ---------- */
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.seg--stack { grid-template-columns: 1fr; }
+.seg__opt { position: relative; }
+.seg__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg__opt > span {
+  display: grid; gap: 2px; min-height: 52px; padding: 11px 14px; border-radius: var(--r-s);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .5); font-weight: 560;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.seg__opt small { font-weight: 450; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.seg__opt:hover > span { background: rgba(255, 255, 255, .85); }
+.seg__opt input:checked + span { background: #fff; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.seg__opt input:focus-visible + span { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- степпер количества ---------- */
+.stepper { display: inline-flex; align-items: center; border-radius: var(--r-pill); background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px var(--line); }
+.stepper button { width: 36px; height: 36px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%; }
+.stepper button:hover { background: rgba(20, 22, 27, .06); }
+.stepper button[disabled] { opacity: .3; }
+.stepper svg { width: 16px; height: 16px; stroke-width: 2; }
+.stepper output { min-width: 22px; text-align: center; font-weight: 620; font-variant-numeric: tabular-nums; }
+
+/* ==================================================================
+   Корзина: стеклянная панель справа, на телефоне — шторка снизу
+   ================================================================== */
+.drawer {
+  position: fixed; inset: 12px 12px 12px auto; margin: 0; width: min(440px, calc(100vw - 24px)); height: auto; max-height: none;
+  padding: 0; border-radius: var(--r-xl); color: var(--ink); overflow: hidden;
+  --glass-top: rgba(255, 255, 255, .82); --glass-bottom: rgba(255, 255, 255, .66); --blur: 34px;
+}
+.drawer[open] { display: grid; grid-template-rows: auto 1fr auto; animation: drawer-in .5s var(--ease-out) both; }
+.drawer.is-closing { animation: drawer-out .26s var(--ease-io) both; }
+.drawer::backdrop { background: rgba(16, 20, 28, .26); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade-in .35s ease both; }
+.drawer.is-closing::backdrop { animation: fade-in .26s ease reverse both; }
+@keyframes drawer-in { from { transform: translateX(calc(100% + 24px)); } }
+@keyframes drawer-out { to { transform: translateX(calc(100% + 24px)); } }
+@keyframes fade-in { from { opacity: 0; } }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 14px 10px 24px; position: relative; z-index: 2; }
+.drawer__head h2 { font-size: 24px; letter-spacing: -.02em; font-weight: 650; }
+.drawer__count { font-size: 15px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+.drawer__list { overflow-y: auto; overscroll-behavior: contain; padding: 4px 12px; position: relative; z-index: 2; }
+.drawer__foot { padding: 16px 20px 20px; display: grid; gap: 10px; border-top: 1px solid var(--line); position: relative; z-index: 2; }
+.drawer__foot:empty { display: none; }
+.sumrow { display: flex; justify-content: space-between; align-items: baseline; }
+.sumrow dt { font-weight: 560; }
+.sumrow dd { font-size: 24px; font-weight: 680; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.drawer__mo { font-size: 14px; color: var(--ink-2); margin-top: -6px; }
+.drawer__note { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-3); }
+.drawer__note svg { width: 18px; height: 18px; flex: none; }
+.drawer__empty { display: grid; gap: 10px; justify-items: start; padding: 28px 12px; color: var(--ink-2); }
+.drawer__empty-title { font-size: 20px; font-weight: 620; color: var(--ink); }
+.drawer__empty .btn { margin-top: 8px; }
+@media (max-width: 600px) {
+  .drawer { inset: auto 8px 8px 8px; width: auto; max-height: 86dvh; border-radius: 30px; }
+  @keyframes drawer-in { from { transform: translateY(105%); } }
+  @keyframes drawer-out { to { transform: translateY(105%); } }
+}
+
+.line { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s var(--ease-io), opacity .3s; }
+.line.is-removing { grid-template-rows: 0fr; opacity: 0; }
+.line__inner { min-height: 0; overflow: hidden; display: grid; grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; padding: 12px; border-radius: var(--r-m); }
+.line__inner:hover { background: rgba(255, 255, 255, .55); }
+.line__thumb { width: 72px; height: 72px; border-radius: var(--r-s); display: grid; place-items: center;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 45%, #fff), rgba(255, 255, 255, .7) 72%); }
+.line__thumb img { width: 60px; height: 60px; object-fit: contain; }
+.line__thumb.media--opaque img { mix-blend-mode: multiply; }
+.line__title { font-weight: 600; line-height: 1.25; }
+.line__meta { font-size: 14px; color: var(--ink-3); }
+.line__price { font-weight: 620; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.line__ctrl { display: grid; justify-items: end; gap: 6px; }
+.line__remove { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--ink-3); display: grid; place-items: center; }
+.line__remove:hover { color: var(--sale); background: rgba(201, 50, 42, .08); }
+.line__remove svg { width: 18px; height: 18px; }
+
+/* ---------- 3D-просмотр ---------- */
+.v3d {
+  margin: auto; width: min(980px, calc(100vw - 24px)); height: min(720px, calc(100dvh - 24px)); max-width: none; max-height: none;
+  padding: 0; border-radius: var(--r-xl); color: var(--ink); overflow: hidden;
+  --glass-top: rgba(255, 255, 255, .86); --glass-bottom: rgba(240, 243, 248, .8);
+}
+.v3d[open] { display: flex; flex-direction: column; animation: pop-in .45s var(--ease-out) both; }
+.v3d::backdrop { background: rgba(16, 20, 28, .34); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@keyframes pop-in { from { opacity: 0; transform: scale(.96) translateY(12px); } }
+.v3d__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 6px 24px; position: relative; z-index: 2; }
+.v3d__bar--foot { padding: 8px 18px 16px 24px; flex-wrap: wrap; }
+.v3d__title { font-size: 20px; font-weight: 640; letter-spacing: -.015em; }
+.v3d__stage { position: relative; flex: 1; min-height: 0; z-index: 2; touch-action: none; }
+.v3d__stage canvas { width: 100% !important; height: 100% !important; cursor: grab; }
+.v3d__stage canvas:active { cursor: grabbing; }
+.v3d__state { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--ink-2); }
+.v3d__state[hidden] { display: none; }
+.v3d__hint { font-size: 14px; color: var(--ink-3); }
+.v3d__ctrl { display: flex; gap: 6px; }
+
+/* ---------- уведомление ---------- */
+.toast {
+  position: fixed; inset: auto; margin: 0; border: 0; color: var(--ink); overflow: visible; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 95;
+  display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px);
+  padding: 10px 10px 10px 20px; border-radius: var(--r-pill); font-size: 15px; font-weight: 520;
+  transform: translate(-50%, 160%); opacity: 0; visibility: hidden;
+  transition: transform .45s var(--ease-out), opacity .3s, visibility 0s .45s;
+  --glass-top: rgba(255, 255, 255, .9); --glass-bottom: rgba(255, 255, 255, .76);
+}
+.toast > * { position: relative; z-index: 2; }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .45s var(--ease-out), opacity .3s; }
+.toast__btn { border: 0; border-radius: var(--r-pill); padding: 8px 14px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; }
+
+/* на тач-экранах все цели касания — не меньше 44 px */
+@media (pointer: coarse) {
+  .chip { min-height: 44px; }
+  .stepper button, .line__remove { width: 44px; height: 44px; }
+}
+
+/* ==================================================================
+   ГЛАВНАЯ
+   ================================================================== */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center;
+  gap: clamp(16px, 4vw, 64px); min-height: min(860px, calc(100svh - var(--hdr-h) - 40px));
+}
+.hero__kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 560; color: var(--ink-2); margin-bottom: 18px; }
+.hero__kicker::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent); }
+.hero .lead { margin-top: 20px; }
+.hero__pick { display: flex; align-items: center; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+.hero__cname { font-size: 15px; font-weight: 560; color: var(--ink-2); }
+.hero__price { font-size: 22px; margin-top: 18px; }
+.hero__mo { font-size: 15px; margin-top: 2px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* 3D-сцена: слои на разной глубине, поворот за курсором */
+.hero__stage {
+  position: relative; display: block; aspect-ratio: 1; width: 100%; max-width: 680px; justify-self: center;
+  transform-style: preserve-3d; transform: perspective(1300px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 1s var(--ease-out); border-radius: 50%;
+}
+.hero__stage.is-tilting { transition: transform .2s linear; }
+.hero__stage:focus-visible { outline-offset: -20px; border-radius: 50%; }
+.hero__aura, .pp__aura {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-vivid) 80%, #fff) 0%, var(--accent-vivid) 52%, color-mix(in oklab, var(--accent-vivid) 30%, transparent) 76%, transparent);
+  opacity: .85; transform: translate3d(calc(var(--px, 0) * -34px), calc(var(--py, 0) * -34px), -80px) scale(1.04);
+  transition: transform 1s var(--ease-out);
+}
+/* стеклянная линза. backdrop-filter внутри 3D-сцены браузеры рисуют ненадёжно,
+   поэтому «стекло» здесь нарисовано градиентами: блик сверху, кромка, лёгкий тон товара */
+.hero__disc.glass, .pp__disc.glass {
+  position: absolute; inset: 15%; border-radius: 50%;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background:
+    radial-gradient(120% 85% at 50% -5%, rgba(255, 255, 255, .78), rgba(255, 255, 255, .06) 58%),
+    radial-gradient(closest-side, transparent 78%, rgba(255, 255, 255, .55) 99%),
+    color-mix(in oklab, var(--accent-vivid) 12%, rgba(255, 255, 255, .14));
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .95), inset 0 -14px 34px -10px rgba(255, 255, 255, .45),
+    0 46px 80px -46px color-mix(in oklab, var(--accent-vivid) 70%, #101420);
+  transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -12px), -10px);
+  transition: transform 1s var(--ease-out);
+}
+.hero__photo {
+  position: absolute; inset: 3%; transform: translate3d(calc(var(--px, 0) * 20px), calc(var(--py, 0) * 20px), 70px);
+  transition: transform 1s var(--ease-out); filter: drop-shadow(0 40px 40px rgba(16, 20, 28, .22));
+}
+.hero__stage.is-tilting > * { transition-duration: .25s; }
+.hero__chip {
+  position: absolute; padding: 10px 16px; border-radius: var(--r-pill); font-size: 14px; color: var(--ink-2); white-space: nowrap;
+  --glass-top: rgba(255, 255, 255, .78); --glass-bottom: rgba(255, 255, 255, .5);
+  transform: translate3d(calc(var(--px, 0) * 44px), calc(var(--py, 0) * 44px), 130px); transition: transform 1s var(--ease-out);
+}
+.hero__chip b { color: var(--ink); font-weight: 650; }
+.hero__chip--a { top: 13%; left: 0; }
+.hero__chip--b { top: 30%; right: -2%; }
+.hero__chip--c { bottom: 10%; left: 8%; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; gap: 8px; }
+  .hero__stage { order: -1; max-width: 520px; width: 92%; }
+  .hero__chip { font-size: 13px; padding: 8px 12px; }
+  .hero__chip--b { right: 0; }
+}
+
+/* лента карточек (флагманы, «с этим смотрят») */
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, calc((100% - 3 * 20px) / 4)); gap: 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 16px 6px 40px; margin: -16px -6px -40px;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+@media (max-width: 700px) { .rail { grid-auto-columns: 78%; } }
+
+/* бенто экосистемы */
+.bento {
+  display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(210px, auto);
+  grid-template-areas: "iphone iphone mac mac" "iphone iphone ipad watch" "airpods home home acc";
+}
+.tile--iphone { grid-area: iphone; } .tile--mac { grid-area: mac; } .tile--ipad { grid-area: ipad; } .tile--watch { grid-area: watch; }
+.tile--airpods { grid-area: airpods; } .tile--home { grid-area: home; } .tile--acc { grid-area: acc; }
+.tile {
+  position: relative; display: flex; overflow: hidden; border-radius: var(--r-l); padding: 22px;
+  background:
+    radial-gradient(70% 80% at 85% 90%, color-mix(in oklab, var(--accent) 55%, transparent), transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .6));
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-1);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .7s var(--ease-out), box-shadow .4s;
+}
+.tile.is-tilting { transition: transform .14s linear, box-shadow .4s; }
+.tile:hover { box-shadow: inset 0 1px 0 #fff, var(--shadow-2); }
+.tile__text { position: relative; z-index: 2; display: grid; align-content: start; gap: 4px; }
+.tile__name { font-size: clamp(22px, 2.2vw, 30px); font-weight: 650; letter-spacing: -.025em; }
+.tile__meta { font-size: 14px; color: var(--ink-2); }
+.tile__img { position: absolute; right: -4%; bottom: -6%; width: 62%; aspect-ratio: 1; transition: transform .7s var(--ease-out); }
+.tile__img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 24px 24px rgba(16, 20, 28, .18)); }
+.tile:hover .tile__img { transform: translate(-3%, -3%) scale(1.06); }
+.tile--iphone .tile__img { width: 78%; right: -6%; bottom: -8%; }
+.tile--mac .tile__img, .tile--home .tile__img { width: 44%; }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "iphone iphone" "mac mac" "ipad watch" "airpods acc" "home home"; grid-auto-rows: minmax(190px, auto); }
+  .tile--iphone { min-height: 320px; }
+}
+@media (max-width: 420px) { .tile { padding: 16px; } .tile__name { font-size: 20px; } }
+
+/* преимущества */
+.why__title { margin-bottom: 28px; }
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.why__item { padding: 26px 24px; border-radius: var(--r-l); display: grid; align-content: start; gap: 10px; }
+.why__item > * { position: relative; z-index: 2; }
+.why__item svg { width: 30px; height: 30px; color: var(--ink); }
+.why__item p { color: var(--ink-2); font-size: 15.5px; }
+@media (max-width: 1000px) { .why { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .why { grid-template-columns: 1fr; } }
+
+.store { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; padding: clamp(26px, 4vw, 52px); border-radius: var(--r-xl); }
+.store > * { position: relative; z-index: 2; }
+.store__text { display: grid; gap: 14px; max-width: 640px; }
+.store .lead { display: flex; gap: 10px; align-items: flex-start; max-width: none; }
+.store .lead svg { width: 22px; height: 22px; flex: none; margin-top: 3px; }
+.store__contacts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 560; }
+.store__contacts a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.store__contacts a:hover { text-decoration-color: currentColor; }
+
+/* ==================================================================
+   КАТАЛОГ
+   ================================================================== */
+.catalog__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.filters {
+  position: sticky; top: calc(var(--hdr-h) + 20px); z-index: 20; display: grid; gap: 10px;
+  padding: 10px; border-radius: var(--r-l); margin-bottom: 26px;
+}
+.filters > * { position: relative; z-index: 2; min-width: 0; }
+.filters__cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.filters__cats::-webkit-scrollbar { display: none; }
+.filters__tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.search {
+  flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
+  border-radius: var(--r-pill); background: rgba(255, 255, 255, .78); box-shadow: inset 0 0 0 1px var(--line);
+}
+.search:focus-within { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+.search svg { width: 19px; height: 19px; color: var(--ink-3); flex: none; }
+.search input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; outline: none; font-size: 16px; }
+.search input::placeholder { color: var(--ink-3); }
+.select select {
+  height: 44px; padding: 0 40px 0 16px; border-radius: var(--r-pill); border: 0; appearance: none;
+  background: rgba(255, 255, 255, .78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a505b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
+  box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; font-weight: 520;
+}
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.empty { grid-column: 1 / -1; display: grid; gap: 10px; justify-items: start; padding: 32px; border-radius: var(--r-l); }
+.empty > * { position: relative; z-index: 2; }
+.catalog__note { margin-top: 32px; font-size: 14px; }
+@media (max-width: 560px) {
+  .filters { top: calc(var(--hdr-h) + 16px); }
+  .filters__tools .chip { flex: 1; justify-content: center; }
+  .select { flex: 1; } .select select { width: 100%; }
+}
+
+/* ==================================================================
+   СТРАНИЦА ТОВАРА
+   ================================================================== */
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 15px; color: var(--ink-2); }
+.crumbs a:not(.crumbs__back):hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs__back {
+  display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px 0 10px; margin-right: 6px;
+  border-radius: var(--r-pill); background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); font-weight: 560;
+  transition: background-color .2s, transform .2s var(--ease-out);
+}
+.crumbs__back:hover { background: #fff; }
+.crumbs__back:active { transform: scale(.96); }
+.crumbs__back svg { width: 20px; height: 20px; }
+
+.pp__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 3.2vw, 52px); align-items: start; margin-top: 20px; }
+.pp__stage {
+  position: sticky; top: calc(var(--hdr-h) + 40px); aspect-ratio: 1; width: 100%; border-radius: 50%;
+  transform-style: preserve-3d; transform: perspective(1300px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 1s var(--ease-out);
+}
+.pp__stage.is-tilting { transition: transform .2s linear; }
+.pp__stage.is-tilting > * { transition-duration: .25s; }
+.pp__disc { inset: 12%; }
+.pp__photo {
+  position: absolute; inset: 4%; transform: translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 18px), 60px);
+  transition: transform 1s var(--ease-out); filter: drop-shadow(0 36px 36px rgba(16, 20, 28, .2));
+}
+.pp__3d { position: absolute; right: 2%; bottom: 4%; transform: translateZ(110px); }
+.pp__panel { padding: clamp(20px, 2.6vw, 34px); border-radius: var(--r-xl); display: grid; gap: 22px; }
+.pp__panel > * { position: relative; z-index: 2; }
+.pp__badges { display: flex; gap: 6px; min-height: 0; }
+.pp__badges:empty { display: none; }
+.pp__title { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.04; letter-spacing: -.03em; font-weight: 650; text-wrap: balance; margin-bottom: -12px; }
+.pp__tagline { color: var(--ink-2); }
+.pp__price { display: grid; gap: 2px; }
+.price--lg { font-size: 28px; }
+.price__old--plain { text-decoration: none; }
+.pp__mo { font-size: 15px; }
+.field { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+.field__label { padding: 0; font-size: 15px; font-weight: 620; }
+.field__label span { font-weight: 450; color: var(--ink-2); }
+.pp__facts { display: grid; gap: 10px; padding-top: 4px; border-top: 1px solid var(--line); padding-top: 18px; }
+.pp__facts li { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--ink-2); }
+.pp__facts svg { width: 20px; height: 20px; flex: none; color: var(--ink); }
+
+.buybar {
+  position: fixed; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 40;
+  display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; border-radius: var(--r-pill);
+  transform: translateY(150%); visibility: hidden; transition: transform .45s var(--ease-out), visibility 0s .45s;
+  --glass-top: rgba(255, 255, 255, .88); --glass-bottom: rgba(255, 255, 255, .7);
+}
+.buybar > * { position: relative; z-index: 2; }
+.buybar.is-on { transform: none; visibility: visible; transition: transform .45s var(--ease-out); }
+.buybar__title { font-size: 14px; color: var(--ink-2); line-height: 1.2; }
+.buybar .price { font-size: 16px; }
+.notfound { display: grid; gap: 16px; justify-items: start; padding-block: 60px; }
+
+@media (max-width: 960px) {
+  .pp__grid { grid-template-columns: 1fr; }
+  .pp__stage { position: relative; top: 0; max-width: 560px; width: 92%; justify-self: center; }
+  .buybar { display: flex; }
+}
+
+/* ---------- подвал ---------- */
+.foot { margin-top: clamp(80px, 12vw, 150px); padding-block: 32px 48px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+
+/* ==================================================================
+   Движение. Только transform / opacity / filter — их считает GPU.
+   1) Переходы между страницами (View Transitions):
+      фото товара («shared») перелетает, страница уходит и приходит.
+   2) Перестройка сетки каталога при смене фильтра.
+   3) Единственная «вступительная» анимация — hero при первой загрузке.
+   ================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease-morph); }
+  ::view-transition-group(shared) { animation-duration: .72s; z-index: 50; }
+  ::view-transition-old(shared), ::view-transition-new(shared) { animation-duration: .72s; animation-timing-function: var(--ease-morph); }
+
+  ::view-transition-old(root) { animation: vt-out .38s var(--ease-io) both; }
+  ::view-transition-new(root) { animation: vt-in .62s var(--ease-out) .12s both; }
+  html[data-vt="back"]::view-transition-old(root) { animation-name: vt-out-back; }
+  html[data-vt="back"]::view-transition-new(root) { animation-name: vt-in-back; }
+
+  /* шапка стоит на месте, фон перетекает цветом */
+  ::view-transition-group(hdr), ::view-transition-old(hdr), ::view-transition-new(hdr) { animation: none; }
+  ::view-transition-old(aura) { animation: vt-fade .9s ease both reverse; }
+  ::view-transition-new(aura) { animation: vt-fade .9s ease both; }
+
+  /* сетка каталога: карточки переезжают, новые появляются, лишние гаснут */
+  html[data-vt="grid"]::view-transition-old(root), html[data-vt="grid"]::view-transition-new(root) { animation: none; }
+  html[data-vt="grid"]::view-transition-group(*) { animation-duration: .48s; }
+  html[data-vt="grid"]::view-transition-new(*):only-child { animation: card-in .48s var(--ease-out) both; }
+  html[data-vt="grid"]::view-transition-old(*):only-child { animation: card-out .22s ease both; }
+
+  /* панель товара раскрывается по шагам после перелёта фото */
+  .pp__panel > * { animation: rise .7s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 45ms + 160ms); }
+  .pp__panel > :nth-child(2) { --i: 1; } .pp__panel > :nth-child(3) { --i: 2; } .pp__panel > :nth-child(4) { --i: 3; }
+  .pp__panel > :nth-child(5) { --i: 4; } .pp__panel > :nth-child(6) { --i: 5; } .pp__panel > :nth-child(7) { --i: 6; }
+  .pp__panel > :nth-child(8) { --i: 7; } .pp__panel > :nth-child(9) { --i: 8; } .pp__panel > :nth-child(10) { --i: 9; }
+  .pp__disc { animation: disc-in .9s var(--ease-out) .1s backwards; }
+
+  /* вступление hero — только при первой загрузке (класс .intro снимается) */
+  .intro .hero__disc { animation: disc-in 1.2s var(--ease-out) .1s backwards; }
+  .intro .hero__aura { animation: vt-fade 1.4s ease backwards; }
+  .intro .hero__photo .media { animation: photo-in 1.3s var(--ease-out) .2s backwards; }
+  .intro .hero__chip { animation: chip-in .9s var(--ease-out) backwards; }
+  .intro .hero__chip--a { animation-delay: .7s; } .intro .hero__chip--b { animation-delay: .82s; } .intro .hero__chip--c { animation-delay: .94s; }
+  .intro .hero__copy > * { animation: rise .9s var(--ease-out) backwards; }
+  .intro .hero__copy > :nth-child(2) { animation-delay: .08s; } .intro .hero__copy > :nth-child(3) { animation-delay: .16s; }
+  .intro .hero__copy > :nth-child(4) { animation-delay: .24s; } .intro .hero__copy > :nth-child(n+5) { animation-delay: .32s; }
+}
+
+@keyframes vt-out { to { opacity: 0; transform: scale(.965); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(26px); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateY(26px); } }
+@keyframes vt-in-back { from { opacity: 0; transform: scale(1.03); } }
+@keyframes vt-fade { from { opacity: 0; } }
+@keyframes card-in { from { opacity: 0; transform: scale(.92) translateY(14px); } }
+@keyframes card-out { to { opacity: 0; transform: scale(.94); } }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes disc-in { from { opacity: 0; scale: .82; } }
+@keyframes photo-in { from { opacity: 0; translate: 0 50px; scale: .9; filter: blur(12px); } }
+@keyframes chip-in { from { opacity: 0; scale: .7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+  <main id="view" tabindex="-1"></main>
+  <noscript><p class="wrap" style="padding-top:120px">Для работы сайта включите JavaScript.</p></noscript>
+</body>
+</html>
